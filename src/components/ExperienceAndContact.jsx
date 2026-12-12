@@ -5,7 +5,6 @@ import {
   IconCopy,
   IconGithub,
   IconLinkedin,
-  IconLock,
   IconMail,
   IconSend,
   PersonalMonogram,
@@ -212,22 +211,6 @@ export function ContactAndFooter({ personal, quards }) {
                   </span>
                   <IconArrowUpRight size={14} />
                 </a>
-
-                <a href={`mailto:${personal.email}`} className="channel-tile">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-                    <IconMail size={15} />
-                    Mailto
-                  </span>
-                  <IconArrowUpRight size={14} />
-                </a>
-
-                <div className="channel-tile" style={{ cursor: 'default' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-                    <IconLock size={15} />
-                    PGP Key
-                  </span>
-                  <span style={{ color: 'var(--holo)', fontSize: '0.68rem' }}>READY</span>
-                </div>
               </div>
             </div>
 
