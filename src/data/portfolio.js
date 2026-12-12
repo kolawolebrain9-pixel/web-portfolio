@@ -403,7 +403,7 @@ export const PORTFOLIO = {
       id: 'api-sentinel',
       title: 'API Sentinel',
       tagline:
-        'Async Python API security scanner that checks headers, CORS reflection, JWT weaknesses, exposed debug routes, and rate-limit behavior, exporting SARIF 2.1.0 reports for GitHub Actions.',
+        'Checks web APIs for common security mistakes like missing headers, weak JWT tokens, open CORS, and leaked debug routes, then exports a SARIF report GitHub Actions can use to block unsafe releases.',
       categories: ['Cybersecurity', 'Python'],
       featured: true,
       year: '2026',
@@ -412,18 +412,18 @@ export const PORTFOLIO = {
       stack: ['Python 3', 'asyncio', 'httpx', 'SARIF 2.1.0', 'OpenAPI', 'Docker', 'GitHub Actions'],
       repoUrl: 'https://github.com/kolawolebrain9-pixel/api-sentinel',
       overview:
-        'API Sentinel audits HTTP APIs and OpenAPI 3.x specs against OWASP API Top 10 misconfigurations using bounded async concurrency, grading targets from A+ to F with CI-blocking exit codes.',
+        'An automated security scanner for HTTP APIs and OpenAPI specs. It tests endpoints asynchronously against OWASP API Top 10 mistakes, grades the target from A+ to F, and fails CI builds when severe issues are found.',
       highlights: [
-        'Checks HSTS/CSP headers, CORS origin reflection with credentials, stack-trace leakage, exposed /.env or /debug routes, and burst rate limits.',
-        'Includes offline JWT auditing for alg:none, missing or excessive expiration claims, PII payloads, and weak HS256 dev secrets.',
-        'Exports SARIF 2.1.0 JSON for GitHub Code Scanning with --fail-on severity gates.',
+        'Tests security headers (HSTS, CSP), unsafe CORS reflection, stack-trace leaks, exposed /.env or /debug routes, and missing rate limits.',
+        'Inspects JWTs offline to catch alg:none tokens, missing expiration times, exposed user data, and weak HS256 dev secrets.',
+        'Exports SARIF 2.1.0 reports for GitHub Code Scanning and supports --fail-on severity rules in CI/CD.',
       ],
     },
     {
       id: 'relay-shield',
       title: 'RelayShield',
       tagline:
-        'HTTP reverse proxy protecting upstream APIs with Token Bucket and Sliding Window rate limiters, progressive credential-stuffing bans, HMAC webhook verification, and Prometheus metrics.',
+        'Sits in front of a backend API to stop traffic spikes, automatically ban repeated failed logins, and verify incoming webhooks before bad requests ever reach the server.',
       categories: ['Cybersecurity', 'Python'],
       featured: false,
       year: '2026',
@@ -432,18 +432,18 @@ export const PORTFOLIO = {
       stack: ['Python 3', 'httpx', 'Redis Lua', 'HMAC-SHA256', 'Prometheus', 'Docker', 'GitHub Actions'],
       repoUrl: 'https://github.com/kolawolebrain9-pixel/relay-shield',
       overview:
-        'RelayShield sits in front of backend APIs to absorb traffic bursts, stop repeated auth failures, verify replay-safe HMAC-SHA256 webhook signatures, and expose live Prometheus metrics.',
+        'A lightweight security reverse proxy for backend services. It enforces rate limits, blocks credential-stuffing bots, checks signed webhooks, and exposes live Prometheus traffic metrics.',
       highlights: [
-        'Thread-safe Token Bucket and Sliding Window limiters with both atomic Redis Lua scripts and an in-memory TTL backend.',
-        'Detects repeated 401/403 auth failures per IP and applies exponential-backoff bans with Retry-After and X-RelayShield-* headers.',
-        'Verifies inbound webhooks using constant-time hmac.compare_digest and replay timestamp windows.',
+        'Implements thread-safe Token Bucket and Sliding Window rate limiters with both atomic Redis Lua scripts and an in-memory TTL store.',
+        'Watches for repeated 401/403 login failures per IP and applies increasing ban durations with Retry-After headers.',
+        'Checks webhook signatures with constant-time HMAC-SHA256 comparison and timestamp windows to block replay attacks.',
       ],
     },
     {
       id: 'pulse-siem',
       title: 'PulseSIEM',
       tagline:
-        'Log ingestion and anomaly engine pairing signature rules (SQLi, XSS, path traversal, SSH brute-force) with Modified Z-Score spike detection and Shannon entropy scoring.',
+        'Reads server and login logs, flags real attacks like SQL injection and SSH brute-forcing, and uses rolling statistics to catch sudden traffic or error spikes.',
       categories: ['Cybersecurity', 'Python'],
       featured: false,
       year: '2026',
@@ -452,18 +452,18 @@ export const PORTFOLIO = {
       stack: ['Python 3', 'SQLite', 'HTTP API', 'HMAC Webhooks', 'Statistics', 'Docker'],
       repoUrl: 'https://github.com/kolawolebrain9-pixel/pulse-siem',
       overview:
-        'PulseSIEM parses Nginx, OpenSSH, and JSON API logs into a SQLite incident store, combining rule-based threat detection with rolling statistical baselines.',
+        'A lightweight log monitoring tool that turns raw Nginx, OpenSSH, and JSON API logs into structured security alerts stored in SQLite, combining attack rules with statistical spike detection.',
       highlights: [
-        'Auto-detecting parsers for Nginx/Apache Combined logs, OpenSSH auth logs, and JSON access logs.',
-        'Flags volume and error-rate spikes via rolling Z-Score and Modified Z-Score (MAD) alongside Shannon entropy checks for suspicious payloads.',
-        'Includes a REST API (/ingest, /alerts, /stats), alert deduplication, HMAC-signed webhooks, and JSON/CSV exports.',
+        'Automatically parses Nginx/Apache access logs, OpenSSH auth logs, and JSON API logs into one format.',
+        'Catches sudden traffic and 4xx/5xx error spikes using Z-Score and Modified Z-Score (MAD) baselines, plus Shannon entropy for unusual encoded payloads.',
+        'Provides a live REST API (/ingest, /alerts, /stats), alert deduplication, HMAC-signed webhook alerts, and JSON/CSV export.',
       ],
     },
     {
       id: 'zero-vault',
       title: 'ZeroVault',
       tagline:
-        'Client-side encrypted .env and secret manager using scrypt key derivation, AES-256 authenticated encryption bound to project/env AAD, scoped RBAC tokens, and a SHA-256 hash-chained audit log.',
+        'Encrypts .env secrets on your own machine before uploading them, so the server never sees your real passwords and records every access in a tamper-evident audit log.',
       categories: ['Cybersecurity', 'Python'],
       featured: false,
       year: '2026',
@@ -472,11 +472,11 @@ export const PORTFOLIO = {
       stack: ['Python 3', 'scrypt', 'AES-256 AEAD', 'HMAC-SHA256', 'SQLite', 'RBAC CLI + API', 'Docker'],
       repoUrl: 'https://github.com/kolawolebrain9-pixel/zero-vault',
       overview:
-        'ZeroVault encrypts .env secrets locally before upload so the server only stores authenticated ciphertext envelopes, hashed RBAC tokens, and a verifiable audit chain.',
+        'A zero-knowledge secret manager with a CLI and HTTP vault server. Secrets are locked locally before upload so the database holds only encrypted data, hashed access tokens, and a verifiable audit trail.',
       highlights: [
-        'Derives per-secret keys via scrypt and binds ciphertext to project:env:key AAD to prevent cross-environment swapping or tampering.',
-        'Enforces scoped Bearer tokens (read/write/admin per project and environment) stored strictly as SHA-256 hashes.',
-        'Maintains a SHA-256 hash-chained audit log whose verify-audit command pinpoints any modified or deleted historical entry.',
+        'Derives keys with scrypt and locks each secret with AES-256 authenticated encryption tied to its project, environment, and key name (AAD) so encrypted values cannot be swapped or altered.',
+        'Uses scoped Bearer tokens (read, write, or admin per project and environment) stored only as SHA-256 hashes.',
+        'Links every audit log entry with SHA-256 hashes so running verify-audit immediately catches any edited or deleted history.',
       ],
     },
   ],
