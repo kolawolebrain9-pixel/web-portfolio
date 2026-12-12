@@ -9,10 +9,10 @@ export function ArchitectDossier({ personal, codeShowcase }) {
       <div className="container">
         <div className="section-header-row">
           <div className="section-header">
-            <div className="hud-kicker">02 // Stack &amp; Architect Dossier</div>
-            <h2 className="section-title">Builder precision. Attacker mindset.</h2>
+            <div className="hud-kicker">02 / About &amp; Stack</div>
+            <h2 className="section-title">How I build and secure software.</h2>
             <p className="section-subtitle">
-              Python, Node.js, React, and cybersecurity — unified into reliable production software.
+              Python, Node.js, React, and application security, backed by clean architecture and automated tests.
             </p>
           </div>
         </div>
@@ -45,7 +45,7 @@ export function ArchitectDossier({ personal, codeShowcase }) {
 
             <div className="principle-box" style={{ padding: 20 }}>
               <div className="modal-label" style={{ marginTop: 0, marginBottom: 14 }}>
-                Core Technical Arsenal
+                Technical Stack
               </div>
               <div style={{ display: 'grid', gap: 14 }}>
                 {personal.skillGroups.map((group) => (
@@ -77,7 +77,7 @@ export function QuardsVenture({ quards }) {
       <div className="container">
         <div className="section-header-row">
           <div className="section-header">
-            <div className="hud-kicker">04 // Founder&apos;s Venture — {quards.name}</div>
+            <div className="hud-kicker">04 / Venture · {quards.name}</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14 }}>
               <QuardsLogoMark size={50} />
               <div>

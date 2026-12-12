@@ -16,10 +16,10 @@ export function ExperienceSection({ experience }) {
       <div className="container">
         <div className="section-header-row">
           <div className="section-header">
-            <div className="hud-kicker">03 // Field Record</div>
-            <h2 className="section-title">Engineering &amp; security timeline.</h2>
+            <div className="hud-kicker">03 / Experience</div>
+            <h2 className="section-title">Work &amp; education.</h2>
             <p className="section-subtitle">
-              Production systems architected, audited, and hardened across web, API, and cloud stacks.
+              Software engineering, security projects, and academic background.
             </p>
           </div>
         </div>
@@ -155,10 +155,10 @@ export function ContactAndFooter({ personal, quards }) {
         <div className="container">
           <div className="section-header-row">
             <div className="section-header">
-              <div className="hud-kicker">05 // Encrypted Channel</div>
-              <h2 className="section-title">Initiate a build or security engagement.</h2>
+              <div className="hud-kicker">05 / Contact</div>
+              <h2 className="section-title">Get in touch.</h2>
               <p className="section-subtitle">
-                Available for software engineering roles, AppSec assessments, and {quards.name} collaborations.
+                Open to software engineering roles, security work, and collaborations through {quards.name}.
               </p>
             </div>
           </div>
@@ -167,14 +167,14 @@ export function ContactAndFooter({ personal, quards }) {
             <div className="contact-panel">
               <div className="hero-hud-status" style={{ marginBottom: 18 }}>
                 <span className="hud-pulse" aria-hidden="true" />
-                <span>CHANNEL OPEN // RESPONSE &lt; 24H</span>
+                <span>{personal.availability}</span>
               </div>
 
               <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-                Direct Comms — {personal.name}
+                Reach Out
               </h3>
               <p style={{ margin: 0, color: 'var(--silver-muted)', fontSize: '0.93rem' }}>
-                Reach out directly via email or social channels to discuss full-stack roles, security reviews, or working together through {quards.name}.
+                Email me directly or use the form to discuss a role, project, or security collaboration.
               </p>
 
               <div className="email-bar">
@@ -218,10 +218,10 @@ export function ContactAndFooter({ personal, quards }) {
               {status === 'success' ? (
                 <div className="form-success" role="status">
                   <strong style={{ display: 'block', marginBottom: 8, fontFamily: 'var(--font-mono)', fontSize: '0.92rem' }}>
-                    TRANSMISSION DELIVERED // THANK YOU, {formState.name.toUpperCase()}
+                    Message sent — thanks, {formState.name}.
                   </strong>
                   <p style={{ margin: '0 0 18px', color: 'var(--silver)', fontSize: '0.9rem' }}>
-                    Your message has been sent to {personal.email}. I&apos;ll get back to you within 24 hours.
+                    Your note has been delivered to {personal.email}. I&apos;ll reply as soon as I can.
                   </p>
                   <button
                     type="button"
@@ -232,7 +232,7 @@ export function ContactAndFooter({ personal, quards }) {
                       setFormState({ name: '', email: '', message: '', website: '' });
                     }}
                   >
-                    New Transmission
+                    Send Another
                   </button>
                 </div>
               ) : (
@@ -251,25 +251,25 @@ export function ContactAndFooter({ personal, quards }) {
 
                   <div className="form-row-2">
                     <div className="field">
-                      <label htmlFor="contact-name">Identifier / Name</label>
+                      <label htmlFor="contact-name">Name</label>
                       <input
                         id="contact-name"
                         type="text"
                         required
                         disabled={status === 'sending'}
-                        placeholder="Jordan Taylor"
+                        placeholder="Your name"
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       />
                     </div>
                     <div className="field">
-                      <label htmlFor="contact-email">Return Address</label>
+                      <label htmlFor="contact-email">Email</label>
                       <input
                         id="contact-email"
                         type="email"
                         required
                         disabled={status === 'sending'}
-                        placeholder="jordan@company.com"
+                        placeholder="you@example.com"
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       />
@@ -277,12 +277,12 @@ export function ContactAndFooter({ personal, quards }) {
                   </div>
 
                   <div className="field">
-                    <label htmlFor="contact-message">Brief / Scope</label>
+                    <label htmlFor="contact-message">Message</label>
                     <textarea
                       id="contact-message"
                       required
                       disabled={status === 'sending'}
-                      placeholder="Outline the role, system, or security engagement you want to discuss..."
+                      placeholder="Tell me about the role, project, or idea you'd like to discuss..."
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     />
@@ -300,7 +300,7 @@ export function ContactAndFooter({ personal, quards }) {
                       className="btn btn-chrome"
                       disabled={status === 'sending'}
                     >
-                      {status === 'sending' ? 'Transmitting...' : 'Transmit Message'}
+                      {status === 'sending' ? 'Sending...' : 'Send Message'}
                       <IconSend size={14} />
                     </button>
 

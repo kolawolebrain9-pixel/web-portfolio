@@ -33,10 +33,10 @@ export default function Projects({ filters, projects }) {
       <div className="container">
         <div className="section-header-row">
           <div className="section-header">
-            <div className="hud-kicker">01 // Operational Systems</div>
-            <h2 className="section-title">Shipped platforms &amp; security tooling.</h2>
+            <div className="hud-kicker">01 / Projects</div>
+            <h2 className="section-title">Selected projects &amp; security tools.</h2>
             <p className="section-subtitle">
-              Full-stack web applications, hardened Node.js services, and Python security utilities engineered end to end.
+              Full-stack applications and Python security utilities built, tested, and shipped end to end.
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export default function Projects({ filters, projects }) {
                 className={`filter-tab ${activeFilter === filter ? 'active' : ''}`}
                 onClick={() => setActiveFilter(filter)}
               >
-                {filter === 'All' ? 'All Systems' : filter}
+                {filter === 'All' ? 'All' : filter}
               </button>
             ))}
           </div>
@@ -117,7 +117,7 @@ export default function Projects({ filters, projects }) {
                     className="btn btn-subtle"
                     onClick={() => setSelectedProject(project)}
                   >
-                    Inspect Dossier
+                    Details
                   </button>
 
                   <div className="dossier-links">
@@ -170,7 +170,7 @@ export default function Projects({ filters, projects }) {
             <div className="modal-header">
               <div>
                 <div className="hud-kicker" style={{ marginBottom: 8 }}>
-                  SYSTEM DOSSIER // {selectedProject.year}
+                  PROJECT DETAILS · {selectedProject.year}
                 </div>
                 <h3 id="modal-project-title" className="dossier-title" style={{ margin: 0 }}>
                   {selectedProject.title}

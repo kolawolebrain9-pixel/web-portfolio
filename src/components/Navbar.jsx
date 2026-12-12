@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { IconClose, IconMenu, PersonalMonogram } from './Icons';
 
 const NAV_ITEMS = [
-  { href: '#projects', label: '01 / Work' },
-  { href: '#dossier', label: '02 / Stack' },
-  { href: '#experience', label: '03 / Record' },
+  { href: '#projects', label: '01 / Projects' },
+  { href: '#dossier', label: '02 / About' },
+  { href: '#experience', label: '03 / Experience' },
   { href: '#quards', label: '04 / QUARDS' },
   { href: '#contact', label: '05 / Contact' },
 ];

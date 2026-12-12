@@ -38,7 +38,7 @@ export default function Hero({ personal }) {
 
             <div className="hero-cta-row">
               <a href="#projects" className="btn btn-chrome">
-                Explore Work
+                View Projects
                 <IconArrowRight size={15} />
               </a>
               <button
@@ -85,8 +85,8 @@ export default function Hero({ personal }) {
               <span className="holo-bracket br" aria-hidden="true" />
 
               <div className="holo-hud-top" aria-hidden="true">
-                <span>HOLO-ID // BK-01</span>
-                <span>PROJECTION ACTIVE</span>
+                <span>BK // 01</span>
+                <span>LAGOS, NG</span>
               </div>
 
               <div className="holo-float-wrap">

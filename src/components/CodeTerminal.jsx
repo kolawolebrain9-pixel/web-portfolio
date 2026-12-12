@@ -1,23 +1,16 @@
 import { useState } from 'react';
-import { IconPlay } from './Icons';
+import { IconArrowUpRight } from './Icons';
 
 export default function CodeTerminal({ snippets }) {
   const [activeId, setActiveId] = useState(snippets[0].id);
-  const [ranMap, setRanMap] = useState({ [snippets[0].id]: true });
-
   const activeSnippet = snippets.find((s) => s.id === activeId) || snippets[0];
-  const hasOutput = Boolean(ranMap[activeSnippet.id]);
-
-  function handleRun() {
-    setRanMap((prev) => ({ ...prev, [activeSnippet.id]: true }));
-  }
 
   return (
-    <div className="terminal-card" aria-label="Interactive QUARDS stack console">
+    <div className="terminal-card" aria-label="Real code excerpts from GitHub repositories">
       <div className="terminal-topbar">
-        <span className="terminal-id">BK // CONSOLE</span>
+        <span className="terminal-id">CODE SAMPLES</span>
 
-        <div className="terminal-tabs" role="tablist" aria-label="Code language tabs">
+        <div className="terminal-tabs" role="tablist" aria-label="Source file tabs">
           {snippets.map((snippet) => (
             <button
               key={snippet.id}
@@ -52,21 +45,29 @@ export default function CodeTerminal({ snippets }) {
 
       <div className="terminal-footer">
         <div className="terminal-cmd-row">
-          <div className="terminal-cmd" title={activeSnippet.command}>
-            <span>$</span>
-            {activeSnippet.command}
+          <div className="terminal-cmd" title={activeSnippet.repoPath}>
+            <span>//</span>
+            {activeSnippet.repoPath}
           </div>
-          <button type="button" className="run-btn" onClick={handleRun}>
-            <IconPlay size={11} />
-            Run
-          </button>
+          <a
+            href={activeSnippet.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="run-btn"
+          >
+            GitHub
+            <IconArrowUpRight size={12} />
+          </a>
         </div>
-
-        {hasOutput && (
-          <div className="terminal-output" aria-live="polite">
-            {activeSnippet.output.map((line, i) => (
-              <div key={`${activeSnippet.id}-${i}`}>{line}</div>
-            ))}
+        {activeSnippet.caption && (
+          <div
+            style={{
+              marginTop: 8,
+              fontSize: '0.78rem',
+              color: 'var(--silver-muted)',
+            }}
+          >
+            {activeSnippet.caption}
           </div>
         )}
       </div>
