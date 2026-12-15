@@ -1,5 +1,5 @@
 import CodeTerminal from './CodeTerminal';
-import { IconArrowRight, QuardsLogoMark, SuitIcon } from './Icons';
+import { IconArrowRight, IconArrowUpRight, QuardsLogoMark, SuitIcon } from './Icons';
 
 const CARD_RANKS = ['01', '02', '03', '04'];
 
@@ -80,10 +80,21 @@ export function QuardsVenture({ quards }) {
             <p className="section-lead">{quards.description}</p>
           </div>
 
-          <a href="#contact" className="btn btn-ghost">
-            Work with QUARDS
-            <IconArrowRight size={14} />
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <a
+              href={quards.websiteUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary"
+            >
+              Visit QUARDS website
+              <IconArrowUpRight size={15} />
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              Work with QUARDS
+              <IconArrowRight size={14} />
+            </a>
+          </div>
         </div>
 
         <div className="deck-spread">

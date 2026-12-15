@@ -72,6 +72,7 @@ export const PORTFOLIO = {
   quards: {
     name: 'QUARDS',
     tagline: 'Building scalable and secure systems.',
+    websiteUrl: import.meta.env.VITE_QUARDS_URL || 'http://127.0.0.1:5174/',
     description:
       'My independent tech brand structured around the four suits of a playing card. Each symbol represents one part of how I design, build, secure, and ship software.',
     suits: [
