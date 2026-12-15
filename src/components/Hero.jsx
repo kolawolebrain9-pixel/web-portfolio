@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import {
   IconArrowRight,
+  IconArrowUpRight,
   IconCheck,
   IconCopy,
-  IconGithub,
-  IconLinkedin,
 } from './Icons';
 
 export default function Hero({ personal }) {
@@ -22,96 +21,85 @@ export default function Hero({ personal }) {
 
   return (
     <section id="top" className="hero">
-      <div className="container">
-        <div className="hero-stage">
+      <div className="container" style={{ display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
+        <div className="hero-main">
           <div>
-            <div className="hero-hud-status">
-              <span className="hud-pulse" aria-hidden="true" />
+            <div className="hero-eyebrow">
+              <span className="status-dot" aria-hidden="true" />
               <span>{personal.availability}</span>
             </div>
 
-            <h1 className="hero-title">
-              <span className="hero-title-silver">{personal.headlineTop}</span>
-            </h1>
+            <h1 className="hero-title">{personal.name}</h1>
 
-            <p className="hero-subtitle">{personal.subheadline}</p>
+            <p className="hero-role-line">
+              Software Engineer &amp; Cybersecurity · Physics, UNILAG
+            </p>
 
-            <div className="hero-cta-row">
-              <a href="#projects" className="btn btn-chrome">
-                View Projects
+            <p className="hero-summary">{personal.subheadline}</p>
+
+            <div className="hero-actions">
+              <a href="#projects" className="btn btn-primary">
+                View selected work
                 <IconArrowRight size={15} />
               </a>
+
               <button
                 type="button"
-                className="btn btn-wire"
+                className="btn btn-ghost"
                 onClick={handleCopyEmail}
               >
-                {copied ? <IconCheck size={15} /> : <IconCopy size={15} />}
-                {copied ? 'Copied To Clipboard' : personal.email}
+                {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                {copied ? 'Email copied' : personal.email}
               </button>
             </div>
 
-            <div className="hero-telemetry-line">
+            <div className="hero-links">
               <a
                 href={personal.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="hero-telemetry-link"
+                className="inline-link"
               >
-                <IconGithub size={16} />
-                GITHUB
+                GitHub
+                <IconArrowUpRight size={14} />
               </a>
               <a
                 href={personal.links.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="hero-telemetry-link"
+                className="inline-link"
               >
-                <IconLinkedin size={16} />
-                LINKEDIN
+                LinkedIn
+                <IconArrowUpRight size={14} />
               </a>
-              <a href="#quards" className="hero-telemetry-link">
-                FOUNDER // QUARDS ↓
+              <a href="#quards" className="inline-link">
+                Founder of QUARDS ↓
               </a>
-              <span>PHYSICS · UNILAG</span>
             </div>
           </div>
 
-          <div className="holo-chamber" aria-label="Hovering holographic hooded architect display">
-            <div className="holo-frame">
-              <span className="holo-bracket tl" aria-hidden="true" />
-              <span className="holo-bracket tr" aria-hidden="true" />
-              <span className="holo-bracket bl" aria-hidden="true" />
-              <span className="holo-bracket br" aria-hidden="true" />
-
-              <div className="holo-hud-top" aria-hidden="true">
-                <span>BK // 01</span>
-                <span>LAGOS, NG</span>
-              </div>
-
-              <div className="holo-float-wrap">
-                <img
-                  src="/images/hero-hologram.jpg"
-                  alt="Hovering holographic hooded figure projection for Brain Kolawole"
-                  className="holo-image"
-                />
-              </div>
-
-              <div className="holo-scanlines" aria-hidden="true" />
+          <div className="holo-stage" aria-label="Holographic hooded portrait">
+            <div className="holo-float">
+              <img
+                src="/images/hero-hologram.jpg"
+                alt="Hovering holographic hooded figure for Brain Kolawole"
+                className="holo-image"
+              />
             </div>
+            <span className="holo-caption">Lagos, NG · Remote</span>
           </div>
         </div>
 
-        <div className="hero-suit-rail" aria-label="Core engineering specialties">
-          {personal.pillars.map((pillar) => (
-            <a key={pillar.code} href="#dossier" className="hero-suit-cell">
-              <span className="card-rank" style={{ color: 'var(--silver-dim)' }}>{pillar.code}</span>
-              <div>
-                <div className="hero-suit-label">{pillar.title}</div>
-                <div className="hero-suit-sub">{pillar.sub}</div>
-              </div>
-            </a>
-          ))}
+        <div className="hero-foot">
+          <div className="hero-foot-stack">
+            <span>Python &amp; FastAPI</span>
+            <span>Node.js &amp; Express</span>
+            <span>React</span>
+            <span>Application Security</span>
+          </div>
+          <a href="#projects" className="inline-link" style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}>
+            Scroll to work ↓
+          </a>
         </div>
       </div>
     </section>

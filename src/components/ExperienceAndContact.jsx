@@ -3,8 +3,6 @@ import {
   IconArrowUpRight,
   IconCheck,
   IconCopy,
-  IconGithub,
-  IconLinkedin,
   IconMail,
   IconSend,
   PersonalMonogram,
@@ -12,42 +10,35 @@ import {
 
 export function ExperienceSection({ experience }) {
   return (
-    <section id="experience" className="section section-bordered">
+    <section id="experience" className="section section-scrim">
       <div className="container">
-        <div className="section-header-row">
-          <div className="section-header">
-            <div className="hud-kicker">03 / Experience</div>
-            <h2 className="section-title">Work &amp; education.</h2>
-            <p className="section-subtitle">
+        <div className="section-intro">
+          <div className="section-label">03 / Experience</div>
+          <div>
+            <h2 className="section-heading">Work &amp; education.</h2>
+            <p className="section-lead">
               Software engineering, security projects, and academic background.
             </p>
           </div>
         </div>
 
-        <div className="ledger">
+        <div className="exp-ledger">
           {experience.map((item) => (
-            <article key={`${item.company}-${item.period}`} className="ledger-row">
+            <article key={`${item.company}-${item.period}`} className="exp-row">
               <div>
-                <div className="ledger-period">{item.period}</div>
-                <div className="ledger-location">{item.location}</div>
+                <div className="exp-date">{item.period}</div>
+                <div className="exp-loc">{item.location}</div>
               </div>
 
               <div>
-                <h3 className="ledger-role">{item.role}</h3>
-                <div className="ledger-company">{item.company}</div>
-                <p className="ledger-summary">{item.summary}</p>
-                <ul className="ledger-bullets">
+                <h3 className="exp-role">{item.role}</h3>
+                <div className="exp-org">{item.company}</div>
+                <p className="exp-summary">{item.summary}</p>
+                <ul className="exp-bullets">
                   {item.achievements.map((bullet, idx) => (
                     <li key={idx}>{bullet}</li>
                   ))}
                 </ul>
-                <div className="card-skills" style={{ marginBottom: 0 }}>
-                  {item.stack.map((tech) => (
-                    <span key={tech} className="silver-chip">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
             </article>
           ))}
@@ -63,9 +54,9 @@ export function ContactAndFooter({ personal, quards }) {
     name: '',
     email: '',
     message: '',
-    website: '', // honeypot anti-spam field
+    website: '',
   });
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
   async function handleCopyEmail() {
@@ -90,7 +81,6 @@ export function ContactAndFooter({ personal, quards }) {
     e.preventDefault();
     setErrorMsg('');
 
-    // Silently ignore bot submissions that fill the hidden honeypot field
     if (formState.website) {
       setStatus('success');
       return;
@@ -153,91 +143,75 @@ export function ContactAndFooter({ personal, quards }) {
     <>
       <section id="contact" className="section">
         <div className="container">
-          <div className="section-header-row">
-            <div className="section-header">
-              <div className="hud-kicker">05 / Contact</div>
-              <h2 className="section-title">Get in touch.</h2>
-              <p className="section-subtitle">
+          <div className="section-intro">
+            <div className="section-label">05 / Contact</div>
+            <div>
+              <h2 className="section-heading">Get in touch.</h2>
+              <p className="section-lead">
                 Open to software engineering roles, security work, and collaborations through {quards.name}.
               </p>
             </div>
           </div>
 
-          <div className="contact-grid">
-            <div className="contact-panel">
-              <div className="hero-hud-status" style={{ marginBottom: 18 }}>
-                <span className="hud-pulse" aria-hidden="true" />
-                <span>{personal.availability}</span>
-              </div>
-
-              <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-                Reach Out
-              </h3>
-              <p style={{ margin: 0, color: 'var(--silver-muted)', fontSize: '0.93rem' }}>
-                Email me directly or use the form to discuss a role, project, or security collaboration.
+          <div className="contact-layout">
+            <div>
+              <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: '15px', lineHeight: 1.7 }}>
+                Send a note using the form or email me directly. I respond quickly to engineering roles, technical reviews, and product builds.
               </p>
 
-              <div className="email-bar">
-                <span className="email-address">{personal.email}</span>
-                <button type="button" className="btn btn-subtle" onClick={handleCopyEmail}>
-                  {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
+              <div className="contact-email-row">
+                <span className="contact-email">{personal.email}</span>
+                <button type="button" className="btn btn-ghost" style={{ height: 34, padding: '0 12px' }} onClick={handleCopyEmail}>
+                  {copied ? <IconCheck size={13} /> : <IconCopy size={13} />}
                   {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
 
-              <div className="channel-tiles">
+              <div className="contact-socials">
                 <a
                   href={personal.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="channel-tile"
+                  className="inline-link"
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-                    <IconGithub size={15} />
-                    GitHub
-                  </span>
+                  GitHub
                   <IconArrowUpRight size={14} />
                 </a>
-
                 <a
                   href={personal.links.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="channel-tile"
+                  className="inline-link"
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-                    <IconLinkedin size={15} />
-                    LinkedIn
-                  </span>
+                  LinkedIn
                   <IconArrowUpRight size={14} />
                 </a>
               </div>
             </div>
 
-            <form className="contact-panel" onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate>
               {status === 'success' ? (
-                <div className="form-success" role="status">
-                  <strong style={{ display: 'block', marginBottom: 8, fontFamily: 'var(--font-mono)', fontSize: '0.92rem' }}>
+                <div className="form-feedback" role="status">
+                  <strong style={{ display: 'block', marginBottom: 6 }}>
                     Message sent — thanks, {formState.name}.
                   </strong>
-                  <p style={{ margin: '0 0 18px', color: 'var(--silver)', fontSize: '0.9rem' }}>
-                    Your note has been delivered to {personal.email}. I&apos;ll reply as soon as I can.
+                  <p style={{ margin: '0 0 16px', color: 'var(--ink-secondary)' }}>
+                    Delivered to {personal.email}. I&apos;ll get back to you soon.
                   </p>
                   <button
                     type="button"
-                    className="btn btn-wire"
+                    className="btn btn-ghost"
                     onClick={() => {
                       setStatus('idle');
                       setErrorMsg('');
                       setFormState({ name: '', email: '', message: '', website: '' });
                     }}
                   >
-                    Send Another
+                    Send another
                   </button>
                 </div>
               ) : (
                 <div className="form-grid">
-                  {/* Hidden anti-spam honeypot */}
                   <input
                     type="text"
                     name="_honey"
@@ -289,25 +263,21 @@ export function ContactAndFooter({ personal, quards }) {
                   </div>
 
                   {errorMsg && (
-                    <div className="form-error" role="alert">
-                      <span>{errorMsg}</span>
+                    <div className="form-feedback" role="alert">
+                      {errorMsg}
                     </div>
                   )}
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-                    <button
-                      type="submit"
-                      className="btn btn-chrome"
-                      disabled={status === 'sending'}
-                    >
-                      {status === 'sending' ? 'Sending...' : 'Send Message'}
+                    <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+                      {status === 'sending' ? 'Sending...' : 'Send message'}
                       <IconSend size={14} />
                     </button>
 
                     {status === 'error' && (
-                      <a href={buildMailtoHref()} className="btn btn-wire">
+                      <a href={buildMailtoHref()} className="btn btn-ghost">
                         <IconMail size={14} />
-                        Open In Email App
+                        Open in email app
                       </a>
                     )}
                   </div>
@@ -320,14 +290,14 @@ export function ContactAndFooter({ personal, quards }) {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-            <PersonalMonogram size={26} />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <PersonalMonogram size={22} />
             <span>
-              © {new Date().getFullYear()} {personal.name.toUpperCase()} // FOUNDER OF {quards.name}
+              © {new Date().getFullYear()} {personal.name} · Founder of {quards.name}
             </span>
           </div>
-          <a href="#top" className="hero-telemetry-link">
-            RETURN TO TOP ↑
+          <a href="#top" className="inline-link">
+            Back to top ↑
           </a>
         </div>
       </footer>

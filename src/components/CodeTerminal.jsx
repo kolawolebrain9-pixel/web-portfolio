@@ -6,27 +6,36 @@ export default function CodeTerminal({ snippets }) {
   const activeSnippet = snippets.find((s) => s.id === activeId) || snippets[0];
 
   return (
-    <div className="terminal-card" aria-label="Real code excerpts from GitHub repositories">
-      <div className="terminal-topbar">
-        <span className="terminal-id">CODE SAMPLES</span>
-
-        <div className="terminal-tabs" role="tablist" aria-label="Source file tabs">
+    <div className="code-pane" aria-label="Real code excerpts from GitHub repositories">
+      <div className="code-pane-head">
+        <div className="code-tabs" role="tablist" aria-label="Source file tabs">
           {snippets.map((snippet) => (
             <button
               key={snippet.id}
               type="button"
               role="tab"
               aria-selected={snippet.id === activeSnippet.id}
-              className={`terminal-tab ${snippet.id === activeSnippet.id ? 'active' : ''}`}
+              className={`code-tab ${snippet.id === activeSnippet.id ? 'active' : ''}`}
               onClick={() => setActiveId(snippet.id)}
             >
               {snippet.filename}
             </button>
           ))}
         </div>
+
+        <a
+          href={activeSnippet.repoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-link"
+          style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}
+        >
+          Source
+          <IconArrowUpRight size={13} />
+        </a>
       </div>
 
-      <div className="terminal-body" role="tabpanel">
+      <div className="code-body" role="tabpanel">
         {activeSnippet.lines.map((tokens, idx) => (
           <div key={idx} className="code-line">
             <span className="line-num">{idx + 1}</span>
@@ -43,33 +52,11 @@ export default function CodeTerminal({ snippets }) {
         ))}
       </div>
 
-      <div className="terminal-footer">
-        <div className="terminal-cmd-row">
-          <div className="terminal-cmd" title={activeSnippet.repoPath}>
-            <span>//</span>
-            {activeSnippet.repoPath}
-          </div>
-          <a
-            href={activeSnippet.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="run-btn"
-          >
-            GitHub
-            <IconArrowUpRight size={12} />
-          </a>
-        </div>
-        {activeSnippet.caption && (
-          <div
-            style={{
-              marginTop: 8,
-              fontSize: '0.78rem',
-              color: 'var(--silver-muted)',
-            }}
-          >
-            {activeSnippet.caption}
-          </div>
-        )}
+      <div className="code-pane-foot">
+        <span>{activeSnippet.caption}</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+          {activeSnippet.repoPath}
+        </span>
       </div>
     </div>
   );
