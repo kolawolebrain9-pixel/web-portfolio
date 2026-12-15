@@ -1,55 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" fill="none">
   <defs>
-    <linearGradient id="lockupBg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0e0e12"/>
-      <stop offset="100%" stop-color="#060608"/>
+    <linearGradient id="lockupBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111115"/>
+      <stop offset="100%" stop-color="#070709"/>
     </linearGradient>
-    <linearGradient id="silverText" x1="360" y1="80" x2="1100" y2="260" gradientUnits="userSpaceOnUse">
+    <linearGradient id="lightFacet" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#e5e3dc"/>
-      <stop offset="100%" stop-color="#9e9c96"/>
+      <stop offset="55%" stop-color="#e4e2db"/>
+      <stop offset="100%" stop-color="#b6b4ad"/>
+    </linearGradient>
+    <linearGradient id="shadowFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e9c95"/>
+      <stop offset="60%" stop-color="#6e6c67"/>
+      <stop offset="100%" stop-color="#454440"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f2f1ed"/>
+      <stop offset="100%" stop-color="#d6d3cb"/>
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="360" rx="28" fill="url(#lockupBg)"/>
-  <rect x="1.5" y="1.5" width="1197" height="357" rx="26.5" stroke="#f2f1ed" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect width="1200" height="360" rx="24" fill="url(#lockupBg)"/>
+  <rect x="1.5" y="1.5" width="1197" height="357" rx="22.5" stroke="#f2f1ed" stroke-opacity="0.1" stroke-width="1.5"/>
 
-  <!-- Embedded QUARDS Q-Crest Mark on Left -->
-  <g transform="translate(64, 54) scale(0.492)">
-    <path d="M174 52 H338 L460 174 V338 L338 460 H174 L52 338 V174 Z" fill="#09090c" stroke="url(#silverText)" stroke-width="12"/>
-    <path d="M186 76 H326 L436 186 V326 L326 436 H186 L76 326 V186 Z" fill="none" stroke="#c9c7c0" stroke-opacity="0.34" stroke-width="2.5"/>
-    <g transform="translate(208, 92) scale(2)">
-      <path d="M24 3L41 21.5L36.5 32.5L26.2 31.2L29.5 43H18.5L21.8 31.2L11.5 32.5L7 21.5L24 3Z" fill="url(#silverText)"/>
-      <path d="M24 10.5L34.2 21.8L31.4 27.8L24 26.2L16.6 27.8L13.8 21.8L24 10.5Z" fill="#08080a"/>
-      <path d="M24 13.5L26.5 21.8L24 24.5L21.5 21.8L24 13.5Z" fill="#f2f1ed"/>
-    </g>
-    <g transform="translate(324, 208) scale(2)">
-      <path d="M24 43L6.5 23.5L10.5 11.5L19.5 8.5L24 14.5L28.5 8.5L37.5 11.5L41.5 23.5L24 43Z" fill="url(#silverText)"/>
-      <path d="M24 35.5L12.8 22.8L15.3 15.6L20.4 14.2L24 19L27.6 14.2L32.7 15.6L35.2 22.8L24 35.5Z" fill="#08080a"/>
-      <path d="M24 22.5L28.2 21L24 29.5L19.8 21L24 22.5Z" fill="#f2f1ed"/>
-    </g>
-    <g transform="translate(208, 324) scale(2)">
-      <path d="M24 4L31.5 10.5L28.5 19.5H19.5L16.5 10.5L24 4Z" fill="url(#silverText)"/>
-      <path d="M12.5 17.5L21 22.5L18 32L8 30.5L6.5 22L12.5 17.5Z" fill="url(#silverText)"/>
-      <path d="M35.5 17.5L41.5 22L40 30.5L30 32L27 22.5L35.5 17.5Z" fill="url(#silverText)"/>
-      <path d="M21.8 29H26.2L30 43H18L21.8 29Z" fill="url(#silverText)"/>
-      <polygon points="24,18.5 28.8,24 24,29.5 19.2,24" fill="#08080a"/>
-      <polygon points="24,21.4 26.2,24 24,26.6 21.8,24" fill="#f2f1ed"/>
-    </g>
-    <g transform="translate(92, 208) scale(2)">
-      <path d="M24 3L41 24L24 45L7 24L24 3Z" fill="url(#silverText)"/>
-      <path d="M24 12.5L33.2 24L24 35.5L14.8 24L24 12.5Z" fill="#08080a"/>
-      <path d="M24 18.2L28.6 24L24 29.8L19.4 24L24 18.2Z" fill="#f2f1ed"/>
-    </g>
-    <polygon points="256,214 298,256 256,298 214,256" fill="#08080a" stroke="url(#silverText)" stroke-width="5"/>
-    <polygon points="256,232 280,256 256,280 232,256" fill="url(#silverText)"/>
-    <path d="M342 362 L374 330 L458 414 L458 458 L414 458 L342 362 Z" fill="url(#silverText)" stroke="#08080a" stroke-width="6"/>
+  <!-- Iconic 4-Fold Diamond-Q Mark -->
+  <g transform="translate(80, 56) scale(0.49)">
+    <polygon points="231,74 74,231 124,231 231,124" fill="url(#lightFacet)"/>
+    <polygon points="231,124 124,231 174,231 231,174" fill="url(#shadowFacet)"/>
+    <polygon points="257,74 414,231 364,231 257,124" fill="url(#lightFacet)"/>
+    <polygon points="257,124 364,231 314,231 257,174" fill="url(#shadowFacet)"/>
+    <polygon points="231,414 74,257 124,257 231,364" fill="url(#shadowFacet)"/>
+    <polygon points="231,364 124,257 174,257 231,314" fill="url(#lightFacet)"/>
+    <polygon points="257,414 414,257 364,257 257,364" fill="url(#shadowFacet)"/>
+    <polygon points="257,364 364,257 314,257 257,314" fill="url(#lightFacet)"/>
+    <polygon points="262,330 330,262 468,400 400,468" fill="#0a0a0d"/>
+    <polygon points="296,296 318,274 446,402 446,446" fill="url(#lightFacet)"/>
+    <polygon points="296,296 446,446 402,446 274,318" fill="url(#shadowFacet)"/>
   </g>
 
-  <!-- Vertical Hairline Divider -->
-  <line x1="364" y1="86" x2="364" y2="274" stroke="#f2f1ed" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="364" y1="88" x2="364" y2="272" stroke="#f2f1ed" stroke-opacity="0.12" stroke-width="1.5"/>
 
-  <!-- Wordmark + Motto -->
-  <text x="418" y="182" fill="url(#silverText)" font-family="DM Sans, Inter, sans-serif" font-size="96" font-weight="600" letter-spacing="20">QUARDS</text>
-  <text x="422" y="236" fill="#8b8983" font-family="IBM Plex Mono, monospace" font-size="21" letter-spacing="5">BUILDING SCALABLE AND SECURE SYSTEMS.</text>
+  <text x="418" y="182" fill="url(#wordmark)" font-family="DM Sans, Inter, sans-serif" font-size="92" font-weight="600" letter-spacing="22">QUARDS</text>
+  <text x="422" y="236" fill="#8b8983" font-family="IBM Plex Mono, monospace" font-size="20" letter-spacing="5">BUILDING SCALABLE AND SECURE SYSTEMS.</text>
 </svg>
