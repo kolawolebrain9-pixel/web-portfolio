@@ -55,19 +55,25 @@ export function QuardsVenture({ quards }) {
       setDeckDealt(true);
       return undefined;
     }
+    let timerId = null;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            window.setTimeout(() => setDeckDealt(true), 160);
-            observer.unobserve(entry.target);
+            timerId = window.setTimeout(() => setDeckDealt(true), 320);
+          } else {
+            if (timerId) window.clearTimeout(timerId);
+            setDeckDealt(false);
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.3 }
     );
     observer.observe(deckRef.current);
-    return () => observer.disconnect();
+    return () => {
+      if (timerId) window.clearTimeout(timerId);
+      observer.disconnect();
+    };
   }, []);
 
   function handlePointerMove(e) {
@@ -106,14 +112,6 @@ export function QuardsVenture({ quards }) {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              type="button"
-              className="btn btn-ghost"
-              style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}
-              onClick={() => setDeckDealt((prev) => !prev)}
-            >
-              {deckDealt ? 'Stack deck' : 'Deal cards'}
-            </button>
             <a
               href={quards.websiteUrl}
               target="_blank"
