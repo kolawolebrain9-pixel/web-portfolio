@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import CodeTerminal from './CodeTerminal';
 import { IconArrowRight, IconArrowUpRight, QuardsLogoMark, SuitIcon } from './Icons';
 
@@ -46,36 +45,6 @@ export function ArchitectDossier({ personal, codeShowcase }) {
 }
 
 export function QuardsVenture({ quards }) {
-  const [deckDealt, setDeckDealt] = useState(false);
-  const deckRef = useRef(null);
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window) || !deckRef.current) {
-      setDeckDealt(true);
-      return undefined;
-    }
-    let timerId = null;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            timerId = window.setTimeout(() => setDeckDealt(true), 320);
-          } else {
-            if (timerId) window.clearTimeout(timerId);
-            setDeckDealt(false);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(deckRef.current);
-    return () => {
-      if (timerId) window.clearTimeout(timerId);
-      observer.disconnect();
-    };
-  }, []);
-
   function handlePointerMove(e) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
@@ -128,10 +97,7 @@ export function QuardsVenture({ quards }) {
           </div>
         </div>
 
-        <div
-          ref={deckRef}
-          className={`deck-spread ${deckDealt ? 'is-dealt' : 'is-stacked'}`}
-        >
+        <div className="deck-spread">
           {quards.suits.map((card, idx) => (
             <article
               key={card.id}
