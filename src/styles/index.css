@@ -1,28 +1,28 @@
 /* ==========================================================================
-   Brain Kolawole // Editorial Obsidian & Silver Design System
-   Restrained Swiss-Minimalist Architecture × Atmospheric Vortex Depth
+   Brain Kolawole — Tactile Carbon, Warm Platinum & Editorial Monograph System
+   Zero sci-fi cyan · Zero gradient-text clichés · Subtle film grain
    ========================================================================== */
 
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --void: #040507;
-  --surface: rgba(10, 12, 16, 0.72);
-  --surface-solid: #0a0c10;
-  --surface-hover: rgba(255, 255, 255, 0.035);
+  --carbon: #08080a;
+  --carbon-soft: #0e0e11;
+  --graphite: #141418;
 
-  --ink-primary: #f4f5f7;
-  --ink-secondary: #98a0ae;
-  --ink-muted: #5d6472;
+  --bone: #f2f1ed;
+  --silver: #c9c7c0;
+  --titanium: #8b8983;
+  --ash: #575652;
 
-  --hairline: rgba(255, 255, 255, 0.085);
-  --hairline-strong: rgba(255, 255, 255, 0.2);
-  --holo: #bae6fd;
+  --rule: rgba(242, 241, 237, 0.09);
+  --rule-strong: rgba(242, 241, 237, 0.2);
 
   --max-w: 1180px;
   --header-h: 68px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -34,21 +34,31 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 28px);
-  background: var(--void);
+  background: var(--carbon);
   color-scheme: dark;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   background: transparent;
-  color: var(--ink-primary);
+  color: var(--bone);
   font-size: 15px;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile Subtle Cinema Grain Overlay (kills plastic digital flatness) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a {
@@ -68,11 +78,10 @@ button {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--ink-primary);
+  outline: 1.5px solid var(--bone);
   outline-offset: 3px;
 }
 
-/* Fixed Generative Optical Vortex */
 .vortex-canvas {
   position: fixed;
   inset: 0;
@@ -86,7 +95,7 @@ button {
   position: relative;
 }
 
-/* Layout Grid & Hairline Rhythm */
+/* Layout Containers & Architectural Rails */
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -95,25 +104,23 @@ button {
 }
 
 .section {
-  padding: 120px 0;
+  padding: 124px 0;
   position: relative;
 }
 
-.section-scrim {
-  border-top: 1px solid var(--hairline);
-  background: linear-gradient(
-    180deg,
-    rgba(4, 5, 7, 0.84) 0%,
-    rgba(6, 8, 12, 0.92) 50%,
-    rgba(4, 5, 7, 0.84) 100%
-  );
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+.section-solid {
+  background: rgba(8, 8, 10, 0.94);
+  border-top: 1px solid var(--rule);
+}
+
+.section-tinted {
+  background: rgba(13, 13, 16, 0.95);
+  border-top: 1px solid var(--rule);
 }
 
 .section-intro {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 210px minmax(0, 1fr);
   gap: 32px;
   align-items: baseline;
   margin-bottom: 64px;
@@ -124,38 +131,46 @@ button {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .section-heading {
   margin: 0 0 12px;
-  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
-  font-weight: 600;
+  font-size: clamp(2rem, 3.5vw, 2.9rem);
+  font-weight: 500;
   letter-spacing: -0.035em;
-  line-height: 1.12;
-  color: var(--ink-primary);
+  line-height: 1.08;
+  color: var(--bone);
   text-wrap: balance;
+}
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--silver);
 }
 
 .section-lead {
   margin: 0;
-  max-width: 58ch;
-  color: var(--ink-secondary);
-  font-size: 1rem;
+  max-width: 56ch;
+  color: var(--titanium);
+  font-size: 15.5px;
 }
 
 /* ==========================================================================
-   Minimalist Glass Header
+   Minimalist Architectural Header
    ========================================================================== */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 40;
   height: var(--header-h);
-  background: rgba(4, 5, 7, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--hairline);
+  background: rgba(8, 8, 10, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
 }
 
 .navbar-inner {
@@ -169,26 +184,25 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .brand-name {
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--bone);
 }
 
 .brand-divider {
-  color: var(--ink-muted);
-  font-weight: 300;
+  color: var(--ash);
 }
 
 .brand-role {
   font-size: 13px;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .nav-links {
@@ -199,14 +213,13 @@ button {
 
 .nav-link {
   font-size: 13px;
-  font-weight: 450;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   white-space: nowrap;
   transition: color 160ms var(--ease);
 }
 
 .nav-link:hover {
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .nav-actions {
@@ -216,20 +229,20 @@ button {
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--hairline);
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   display: grid;
   place-items: center;
   transition: border-color 160ms var(--ease), color 160ms var(--ease);
 }
 
 .icon-btn:hover {
-  border-color: var(--hairline-strong);
-  color: var(--ink-primary);
+  border-color: var(--rule-strong);
+  color: var(--bone);
 }
 
 .mobile-menu-btn {
@@ -238,9 +251,8 @@ button {
 
 .mobile-drawer {
   display: none;
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(6, 8, 12, 0.96);
-  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--rule);
+  background: #0b0b0e;
   padding: 16px 32px 24px;
 }
 
@@ -251,14 +263,13 @@ button {
 .mobile-drawer-links {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 .mobile-drawer-links a {
-  padding: 10px 0;
+  padding: 12px 0;
   font-size: 14px;
-  color: var(--ink-secondary);
-  border-bottom: 1px solid var(--hairline);
+  color: var(--titanium);
+  border-bottom: 1px solid var(--rule);
 }
 
 .mobile-drawer-links a:last-child {
@@ -266,7 +277,7 @@ button {
 }
 
 /* ==========================================================================
-   Restrained Precision Buttons
+   Tactile Monochrome Buttons
    ========================================================================== */
 .btn {
   display: inline-flex;
@@ -275,10 +286,9 @@ button {
   gap: 8px;
   height: 40px;
   padding: 0 18px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.01em;
   white-space: nowrap;
   flex-shrink: 0;
   border: 1px solid transparent;
@@ -290,8 +300,8 @@ button {
 }
 
 .btn-primary {
-  background: var(--ink-primary);
-  color: #050608;
+  background: var(--bone);
+  color: #08080a;
 }
 
 .btn-primary:hover {
@@ -299,14 +309,14 @@ button {
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: var(--hairline-strong);
-  color: var(--ink-primary);
+  background: rgba(242, 241, 237, 0.03);
+  border-color: var(--rule-strong);
+  color: var(--bone);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(242, 241, 237, 0.08);
+  border-color: rgba(242, 241, 237, 0.38);
 }
 
 .btn:disabled {
@@ -320,17 +330,16 @@ button {
   align-items: center;
   gap: 5px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   transition: color 160ms var(--ease);
 }
 
 .inline-link:hover {
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 /* ==========================================================================
-   Hero — Editorial Typography + Frameless Floating Hologram Over Vortex
+   Hero — Editorial Monograph + Liquid-Silver Hologram Over Gravitational Vortex
    ========================================================================== */
 .hero {
   position: relative;
@@ -354,46 +363,49 @@ button {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-secondary);
-  margin-bottom: 24px;
+  font-size: 11.5px;
+  color: var(--titanium);
+  margin-bottom: 26px;
 }
 
 .status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--holo);
-  box-shadow: 0 0 12px var(--holo);
+  background: var(--bone);
 }
 
 .hero-title {
-  margin: 0 0 18px;
-  font-size: clamp(3rem, 6.2vw, 5.15rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.048em;
-  background: linear-gradient(180deg, #ffffff 28%, #9ca3af 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-wrap: balance;
+  margin: 0 0 20px;
+  font-size: clamp(3.3rem, 6.8vw, 5.8rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--bone);
+}
+
+.hero-title-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--silver);
 }
 
 .hero-role-line {
-  margin: 0 0 22px;
-  font-size: clamp(1.05rem, 1.6vw, 1.28rem);
-  font-weight: 450;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  margin: 0 0 20px;
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+  font-weight: 400;
+  color: var(--bone);
 }
 
 .hero-summary {
   margin: 0 0 34px;
-  max-width: 52ch;
+  max-width: 50ch;
   font-size: 15.5px;
-  line-height: 1.7;
-  color: var(--ink-secondary);
+  line-height: 1.72;
+  color: var(--titanium);
 }
 
 .hero-actions {
@@ -408,12 +420,11 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
   font-size: 13px;
-  color: var(--ink-muted);
 }
 
-/* Frameless Hologram Stage (No Sci-Fi Corner Boxes) */
+/* Monochrome Liquid-Silver Hologram Floating Freely Over Vortex */
 .holo-stage {
   position: relative;
   display: flex;
@@ -425,13 +436,13 @@ button {
 .holo-float {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
   aspect-ratio: 3 / 3.7;
   display: flex;
   align-items: center;
   justify-content: center;
   mix-blend-mode: screen;
-  animation: holo-drift 6s ease-in-out infinite;
+  animation: holo-drift 6.4s ease-in-out infinite;
 }
 
 @keyframes holo-drift {
@@ -439,7 +450,7 @@ button {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-9px);
   }
 }
 
@@ -447,22 +458,22 @@ button {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: contrast(1.12) brightness(1.04) drop-shadow(0 0 32px rgba(186, 230, 253, 0.18));
+  /* Desaturates cyan into pure liquid silver / warm platinum monochrome */
+  filter: grayscale(0.92) contrast(1.18) brightness(1.03) drop-shadow(0 0 28px rgba(242, 241, 237, 0.14));
   -webkit-mask-image: radial-gradient(ellipse 46% 49% at 50% 51%, #000 62%, transparent 98%);
   mask-image: radial-gradient(ellipse 46% 49% at 50% 51%, #000 62%, transparent 98%);
   user-select: none;
 }
 
 .holo-caption {
-  margin-top: 6px;
+  margin-top: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
-/* Minimal Hairline Footer Strip inside Hero */
 .hero-foot {
   display: flex;
   flex-wrap: wrap;
@@ -471,37 +482,35 @@ button {
   gap: 16px;
   padding-top: 22px;
   margin-top: 32px;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 11px;
+  color: var(--ash);
 }
 
 .hero-foot-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 20px;
 }
 
 /* ==========================================================================
-   01 / Selected Projects — Editorial Flagship + Architectural Index Table
+   01 / Projects — Editorial Flagship + Architectural Index + Native Sheet
    ========================================================================== */
 .flagship {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.96fr);
+  gap: 52px;
   align-items: center;
-  padding-bottom: 72px;
-  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 76px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .flagship-media {
-  position: relative;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
-  background: #080a0e;
-  box-shadow: 0 32px 80px -30px rgba(0, 0, 0, 0.95);
+  border: 1px solid var(--rule-strong);
+  background: #0c0c0f;
   cursor: pointer;
 }
 
@@ -510,11 +519,11 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--rule);
+  background: rgba(242, 241, 237, 0.02);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .browser-dots {
@@ -523,21 +532,21 @@ button {
 }
 
 .browser-dots span {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(242, 241, 237, 0.18);
 }
 
 .flagship-img {
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 480ms var(--ease);
+  transition: transform 520ms var(--ease);
 }
 
 .flagship-media:hover .flagship-img {
-  transform: scale(1.02);
+  transform: scale(1.018);
 }
 
 .flagship-meta {
@@ -548,36 +557,33 @@ button {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--titanium);
   margin-bottom: 14px;
-}
-
-.flagship-badge {
-  color: var(--holo);
 }
 
 .flagship-title {
   margin: 0 0 14px;
-  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
-  font-weight: 600;
+  font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+  font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.12;
+  color: var(--bone);
 }
 
 .flagship-desc {
   margin: 0 0 24px;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   font-size: 15px;
   line-height: 1.7;
 }
 
 .flagship-specs {
   display: grid;
-  gap: 10px;
+  gap: 11px;
   padding: 18px 0;
-  margin-bottom: 24px;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 26px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .spec-row {
@@ -589,13 +595,13 @@ button {
 
 .spec-key {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 11px;
+  color: var(--ash);
   flex-shrink: 0;
 }
 
 .spec-val {
-  color: var(--ink-primary);
+  color: var(--silver);
   text-align: right;
 }
 
@@ -603,30 +609,28 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* Open-Source Security Tools Index */
 .index-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  padding: 56px 0 24px;
+  padding: 60px 0 24px;
 }
 
 .index-title {
   margin: 0;
   font-size: 14px;
   font-weight: 500;
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .filter-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 22px;
 }
 
 .filter-tab {
@@ -635,16 +639,16 @@ button {
   background: transparent;
   border: none;
   font-size: 13px;
-  color: var(--ink-muted);
+  color: var(--ash);
   transition: color 160ms var(--ease);
 }
 
 .filter-tab:hover {
-  color: var(--ink-secondary);
+  color: var(--titanium);
 }
 
 .filter-tab.active {
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .filter-tab.active::after {
@@ -654,39 +658,39 @@ button {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: var(--ink-primary);
+  background: var(--bone);
 }
 
 .project-index {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
 }
 
 .index-row {
   display: grid;
-  grid-template-columns: 44px 190px minmax(0, 1fr) 170px 96px;
+  grid-template-columns: 44px 190px minmax(0, 1fr) 170px 88px;
   gap: 24px;
   align-items: center;
-  padding: 24px 14px;
-  border-bottom: 1px solid var(--hairline);
+  padding: 26px 14px;
+  border-bottom: 1px solid var(--rule);
   cursor: pointer;
   transition: background-color 180ms var(--ease);
 }
 
 .index-row:hover {
-  background: var(--surface-hover);
+  background: rgba(242, 241, 237, 0.03);
 }
 
 .index-num {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 11px;
+  color: var(--ash);
 }
 
 .index-name {
-  font-size: 15.5px;
-  font-weight: 550;
+  font-size: 16px;
+  font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .index-metric {
@@ -694,20 +698,20 @@ button {
   margin-top: 3px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .index-desc {
   margin: 0;
   font-size: 14px;
-  color: var(--ink-secondary);
-  line-height: 1.55;
+  color: var(--titanium);
+  line-height: 1.58;
 }
 
 .index-stack {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 11px;
+  color: var(--ash);
 }
 
 .index-cta {
@@ -716,17 +720,16 @@ button {
   justify-content: flex-end;
   gap: 6px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   transition: color 160ms var(--ease), transform 180ms var(--ease);
 }
 
 .index-row:hover .index-cta {
-  color: var(--ink-primary);
-  transform: translateX(2px);
+  color: var(--bone);
+  transform: translateX(3px);
 }
 
-/* Native <dialog> Slide-Over Detail Sheet */
+/* Native <dialog> Slide-Over Sheet */
 dialog.project-sheet {
   margin: 0 0 0 auto;
   padding: 0;
@@ -735,16 +738,16 @@ dialog.project-sheet {
   max-height: 100dvh;
   max-width: 100vw;
   border: none;
-  border-left: 1px solid var(--hairline-strong);
-  background: #080a0f;
-  color: var(--ink-primary);
+  border-left: 1px solid var(--rule-strong);
+  background: #0b0b0e;
+  color: var(--bone);
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: -24px 0 80px rgba(0, 0, 0, 0.85);
+  box-shadow: -28px 0 80px rgba(0, 0, 0, 0.88);
 }
 
 dialog.project-sheet::backdrop {
-  background: rgba(2, 3, 5, 0.72);
+  background: rgba(4, 4, 6, 0.76);
   backdrop-filter: blur(8px);
 }
 
@@ -757,16 +760,16 @@ dialog.project-sheet::backdrop {
   justify-content: space-between;
   gap: 16px;
   padding: 20px 28px;
-  background: rgba(8, 10, 15, 0.92);
+  background: rgba(11, 11, 14, 0.94);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
 }
 
 .sheet-visual {
   height: 240px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
   overflow: hidden;
-  background: #06080c;
+  background: #08080a;
 }
 
 .sheet-visual img {
@@ -782,10 +785,10 @@ dialog.project-sheet::backdrop {
 
 .sheet-subhead {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ash);
   margin: 26px 0 12px;
 }
 
@@ -794,7 +797,7 @@ dialog.project-sheet::backdrop {
   padding-left: 18px;
   display: grid;
   gap: 10px;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   font-size: 14px;
   line-height: 1.65;
 }
@@ -802,12 +805,12 @@ dialog.project-sheet::backdrop {
 .sheet-stack-line {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-secondary);
+  color: var(--silver);
   line-height: 1.8;
 }
 
 /* ==========================================================================
-   02 / About, Capabilities & Real Code Excerpts
+   02 / About & Code Excerpts
    ========================================================================== */
 .about-layout {
   display: grid;
@@ -819,13 +822,13 @@ dialog.project-sheet::backdrop {
 .prose p {
   margin: 0 0 20px;
   font-size: 15.5px;
-  line-height: 1.75;
-  color: var(--ink-secondary);
+  line-height: 1.76;
+  color: var(--titanium);
 }
 
 .capabilities-ledger {
   margin-top: 36px;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
 }
 
 .cap-row {
@@ -833,26 +836,25 @@ dialog.project-sheet::backdrop {
   grid-template-columns: 155px minmax(0, 1fr);
   gap: 20px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
   font-size: 13.5px;
 }
 
 .cap-label {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 11px;
+  color: var(--ash);
 }
 
 .cap-values {
-  color: var(--ink-primary);
+  color: var(--silver);
   line-height: 1.65;
 }
 
-/* Clean Editorial Code Viewer */
 .code-pane {
-  border-radius: 12px;
-  border: 1px solid var(--hairline-strong);
-  background: rgba(7, 9, 13, 0.9);
+  border-radius: 10px;
+  border: 1px solid var(--rule-strong);
+  background: #0a0a0d;
   overflow: hidden;
 }
 
@@ -862,8 +864,8 @@ dialog.project-sheet::backdrop {
   justify-content: space-between;
   gap: 12px;
   padding: 0 18px;
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--rule);
+  background: rgba(242, 241, 237, 0.015);
 }
 
 .code-tabs {
@@ -884,17 +886,17 @@ dialog.project-sheet::backdrop {
   background: transparent;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-muted);
+  color: var(--ash);
   white-space: nowrap;
   transition: color 160ms var(--ease);
 }
 
 .code-tab:hover {
-  color: var(--ink-secondary);
+  color: var(--titanium);
 }
 
 .code-tab.active {
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .code-tab.active::after {
@@ -904,21 +906,21 @@ dialog.project-sheet::backdrop {
   right: 0;
   bottom: 0;
   height: 1.5px;
-  background: var(--ink-primary);
+  background: var(--bone);
 }
 
 .code-body {
   padding: 20px 18px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.75;
+  font-size: 12px;
+  line-height: 1.78;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: rgba(242, 241, 237, 0.16) transparent;
 }
 
 .code-body::-webkit-scrollbar {
-  height: 6px;
+  height: 5px;
 }
 
 .code-body::-webkit-scrollbar-track {
@@ -926,7 +928,7 @@ dialog.project-sheet::backdrop {
 }
 
 .code-body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(242, 241, 237, 0.16);
   border-radius: 3px;
 }
 
@@ -939,18 +941,19 @@ dialog.project-sheet::backdrop {
 .line-num {
   width: 20px;
   text-align: right;
-  color: #3f4756;
+  color: #3f3e3b;
   user-select: none;
   flex-shrink: 0;
 }
 
-.tok-kw { color: #f4f5f7; font-weight: 500; }
-.tok-dec { color: #bae6fd; }
-.tok-type { color: #cbd5e1; }
-.tok-fn { color: #bae6fd; }
-.tok-str { color: #94a3b8; }
-.tok-num { color: #e2e8f0; }
-.tok-plain { color: #cbd5e1; }
+/* Pure Monochrome Warm Platinum & Titanium Code Highlighting */
+.tok-kw { color: #f2f1ed; font-weight: 500; }
+.tok-dec { color: #d6d3cb; }
+.tok-type { color: #c9c7c0; }
+.tok-fn { color: #f2f1ed; text-decoration: underline; text-decoration-color: rgba(242, 241, 237, 0.25); text-underline-offset: 3px; }
+.tok-str { color: #8b8983; }
+.tok-num { color: #e5e3dc; }
+.tok-plain { color: #b7b5ae; }
 
 .code-pane-foot {
   display: flex;
@@ -958,71 +961,72 @@ dialog.project-sheet::backdrop {
   justify-content: space-between;
   gap: 14px;
   padding: 12px 18px;
-  border-top: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.015);
-  font-size: 12.5px;
-  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+  background: rgba(242, 241, 237, 0.015);
+  font-size: 12px;
+  color: var(--ash);
 }
 
 /* ==========================================================================
    03 / Experience — Swiss Hairline Ledger
    ========================================================================== */
 .exp-ledger {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
 }
 
 .exp-row {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 210px minmax(0, 1fr);
   gap: 32px;
   padding: 36px 0;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
 }
 
 .exp-date {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-primary);
+  color: var(--bone);
   margin-bottom: 4px;
 }
 
 .exp-loc {
   font-size: 13px;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .exp-role {
   margin: 0 0 4px;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
+  color: var(--bone);
 }
 
 .exp-org {
   font-size: 14px;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   margin-bottom: 14px;
 }
 
 .exp-summary {
   margin: 0 0 14px;
-  max-width: 64ch;
-  color: var(--ink-secondary);
+  max-width: 62ch;
+  color: var(--titanium);
   font-size: 14.5px;
 }
 
 .exp-bullets {
   margin: 0;
   padding-left: 18px;
-  max-width: 64ch;
+  max-width: 62ch;
   display: grid;
   gap: 8px;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   font-size: 14px;
 }
 
 /* ==========================================================================
-   04 / QUARDS — Tactile Obsidian-Foil Playing Card Spread
+   04 / QUARDS — Tactile 3D-Tilt Obsidian-Foil Playing Cards
    ========================================================================== */
 .quards-header-bar {
   display: flex;
@@ -1030,7 +1034,7 @@ dialog.project-sheet::backdrop {
   align-items: flex-end;
   justify-content: space-between;
   gap: 28px;
-  margin-bottom: 52px;
+  margin-bottom: 56px;
 }
 
 .quards-title-lockup {
@@ -1041,42 +1045,44 @@ dialog.project-sheet::backdrop {
 }
 
 .quards-motto {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--holo);
-  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--silver);
+  margin-top: 2px;
 }
 
 .deck-spread {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+  perspective: 1100px;
 }
 
 .foil-card {
   --mx: 50%;
   --my: 25%;
+  --rx: 0deg;
+  --ry: 0deg;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 430px;
+  min-height: 436px;
   padding: 22px 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  border: 1px solid rgba(242, 241, 237, 0.14);
   background:
-    radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.085), transparent 65%),
-    linear-gradient(170deg, #11141c 0%, #07090d 62%, #0c0f15 100%);
-  overflow: hidden;
-  transition: transform 320ms var(--ease), border-color 320ms var(--ease), box-shadow 320ms var(--ease);
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(242, 241, 237, 0.09), transparent 65%),
+    linear-gradient(168deg, #131317 0%, #09090c 60%, #101014 100%);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease);
 }
 
 .foil-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255, 255, 255, 0.34);
-  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.95);
+  border-color: rgba(242, 241, 237, 0.36);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.96);
 }
 
 .foil-top {
@@ -1092,21 +1098,21 @@ dialog.project-sheet::backdrop {
   gap: 4px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-secondary);
+  color: var(--silver);
 }
 
 .foil-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .foil-center {
   display: grid;
   place-items: center;
-  padding: 26px 0 20px;
+  padding: 24px 0 18px;
 }
 
 .foil-suit-halo {
@@ -1115,36 +1121,36 @@ dialog.project-sheet::backdrop {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 72%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 260ms var(--ease), transform 320ms var(--ease);
+  background: radial-gradient(circle, rgba(242, 241, 237, 0.055) 0%, transparent 72%);
+  border: 1px solid rgba(242, 241, 237, 0.09);
+  transition: border-color 260ms var(--ease), transform 300ms var(--ease);
 }
 
 .foil-card:hover .foil-suit-halo {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(242, 241, 237, 0.28);
   transform: scale(1.06);
 }
 
 .foil-title {
   margin: 0 0 8px;
   font-size: 16.5px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .foil-desc {
   margin: 0 0 18px;
   font-size: 13.5px;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: var(--titanium);
 }
 
 .foil-stack {
   font-family: var(--font-mono);
   font-size: 11px;
-  line-height: 1.7;
-  color: var(--ink-muted);
+  line-height: 1.72;
+  color: var(--ash);
   margin-bottom: 16px;
 }
 
@@ -1153,20 +1159,20 @@ dialog.project-sheet::backdrop {
   align-items: center;
   justify-content: space-between;
   padding-top: 12px;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.12em;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .foil-inverted {
   transform: rotate(180deg);
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 /* ==========================================================================
-   05 / Contact & Footer — Open Architectural Grid
+   05 / Contact & Footer
    ========================================================================== */
 .contact-layout {
   display: grid;
@@ -1182,14 +1188,14 @@ dialog.project-sheet::backdrop {
   gap: 12px;
   padding: 16px 0;
   margin: 24px 0;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .contact-email {
   font-family: var(--font-mono);
   font-size: 14px;
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .contact-socials {
@@ -1211,8 +1217,7 @@ dialog.project-sheet::backdrop {
 .field label {
   display: block;
   font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--titanium);
   margin-bottom: 8px;
 }
 
@@ -1220,10 +1225,10 @@ dialog.project-sheet::backdrop {
 .field textarea {
   width: 100%;
   padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--hairline-strong);
-  background: rgba(10, 12, 16, 0.65);
-  color: var(--ink-primary);
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(14, 14, 17, 0.72);
+  color: var(--bone);
   font-size: 14.5px;
   transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
 }
@@ -1231,8 +1236,8 @@ dialog.project-sheet::backdrop {
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--ink-primary);
-  background: rgba(14, 17, 23, 0.9);
+  border-color: var(--bone);
+  background: #141418;
 }
 
 .field textarea {
@@ -1242,19 +1247,19 @@ dialog.project-sheet::backdrop {
 
 .form-feedback {
   padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(242, 241, 237, 0.03);
   font-size: 13.5px;
-  color: var(--ink-primary);
+  color: var(--bone);
 }
 
 .footer {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
   padding: 36px 0;
-  background: rgba(4, 5, 7, 0.9);
+  background: #08080a;
   font-size: 13px;
-  color: var(--ink-muted);
+  color: var(--ash);
 }
 
 .footer-inner {

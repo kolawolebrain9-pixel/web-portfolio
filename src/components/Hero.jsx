@@ -29,7 +29,9 @@ export default function Hero({ personal }) {
               <span>{personal.availability}</span>
             </div>
 
-            <h1 className="hero-title">{personal.name}</h1>
+            <h1 className="hero-title">
+              Brain <span className="hero-title-italic">Kolawole</span>
+            </h1>
 
             <p className="hero-role-line">
               Software Engineer &amp; Cybersecurity · Physics, UNILAG

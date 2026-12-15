@@ -10,12 +10,14 @@ import {
 
 export function ExperienceSection({ experience }) {
   return (
-    <section id="experience" className="section section-scrim">
+    <section id="experience" className="section section-solid">
       <div className="container">
         <div className="section-intro">
           <div className="section-label">03 / Experience</div>
           <div>
-            <h2 className="section-heading">Work &amp; education.</h2>
+            <h2 className="section-heading">
+              Work &amp; <span className="serif-accent">education.</span>
+            </h2>
             <p className="section-lead">
               Software engineering, security projects, and academic background.
             </p>
@@ -141,12 +143,14 @@ export function ContactAndFooter({ personal, quards }) {
 
   return (
     <>
-      <section id="contact" className="section">
+      <section id="contact" className="section section-solid">
         <div className="container">
           <div className="section-intro">
             <div className="section-label">05 / Contact</div>
             <div>
-              <h2 className="section-heading">Get in touch.</h2>
+              <h2 className="section-heading">
+                Get in <span className="serif-accent">touch.</span>
+              </h2>
               <p className="section-lead">
                 Open to software engineering roles, security work, and collaborations through {quards.name}.
               </p>

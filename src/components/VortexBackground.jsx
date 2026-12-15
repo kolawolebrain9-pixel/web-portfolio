@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Precision Optical Vortex Backdrop
- * ---------------------------------
- * Sculptural obsidian-and-silver generative vortex anchored behind the hero hologram.
- * Subtle logarithmic filaments, receding elliptical rings, and smooth cursor gravity.
+ * Monochrome Gravitational Vortex
+ * -------------------------------
+ * Sculptural carbon-and-silver accretion streams (zero sci-fi cyan or dashed circles).
+ * Uses variable-opacity tapering orbital trails, subtle angular shear, and gentle cursor parallax.
  */
 export default function VortexBackground() {
   const canvasRef = useRef(null);
@@ -24,20 +24,27 @@ export default function VortexBackground() {
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-    const PARTICLE_COUNT = 180;
-    const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
-      angle: (i / PARTICLE_COUNT) * Math.PI * 14 + Math.random() * 0.8,
-      z: Math.random(),
-      speed: 0.0011 + Math.random() * 0.0014,
-      spin: 0.0032 + Math.random() * 0.003,
-      size: 0.55 + Math.random() * 1.15,
-      ice: Math.random() < 0.24,
+    // Orbital silver-dust streaks pulled inward along spiral trajectories
+    const STREAM_COUNT = 64;
+    const streams = Array.from({ length: STREAM_COUNT }, (_, i) => ({
+      angle: (i / STREAM_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.4,
+      radiusNorm: 0.14 + Math.random() * 0.86,
+      angularSpeed: 0.0014 + Math.random() * 0.0022,
+      inwardSpeed: 0.00045 + Math.random() * 0.00055,
+      arcLen: 0.28 + Math.random() * 0.62,
+      width: 0.5 + Math.random() * 1.15,
+      alpha: 0.08 + Math.random() * 0.22,
+      eccentricity: 0.72 + (Math.random() - 0.5) * 0.08,
     }));
 
-    const RING_COUNT = 18;
-    const rings = Array.from({ length: RING_COUNT }, (_, i) => ({
-      z: i / RING_COUNT,
-      rotation: i * 0.24,
+    // Fine background carbon-silver dust motes
+    const DUST_COUNT = 120;
+    const dust = Array.from({ length: DUST_COUNT }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      r: 0.08 + Math.random() * 0.92,
+      speed: 0.0006 + Math.random() * 0.0011,
+      size: 0.5 + Math.random() * 0.95,
+      alpha: 0.08 + Math.random() * 0.24,
     }));
 
     function resize() {
@@ -63,124 +70,124 @@ export default function VortexBackground() {
     let time = 0;
 
     function drawFrame() {
-      time += reducedMotion ? 0 : 0.0045;
-      pointer.x += (pointer.tx - pointer.x) * 0.035;
-      pointer.y += (pointer.ty - pointer.y) * 0.035;
+      time += reducedMotion ? 0 : 0.0038;
+      pointer.x += (pointer.tx - pointer.x) * 0.03;
+      pointer.y += (pointer.ty - pointer.y) * 0.03;
 
-      // Pure obsidian base
-      ctx.fillStyle = '#040507';
+      // Rich warm carbon black base
+      ctx.fillStyle = '#08080a';
       ctx.fillRect(0, 0, width, height);
 
-      // Anchor vortex singularity right behind the right-side hero hologram on desktop
-      const cx = width * (width > 960 ? 0.72 : 0.5) - pointer.x * 22;
-      const cy = height * 0.46 - pointer.y * 16;
-      const maxRadius = Math.hypot(width, height) * 0.78;
+      // Anchor vortex behind the hovering figure on desktop
+      const cx = width * (width > 960 ? 0.72 : 0.5) - pointer.x * 20;
+      const cy = height * 0.48 - pointer.y * 14;
+      const maxR = Math.hypot(width, height) * 0.72;
 
-      // Subtle atmospheric silver/ice halo at vortex core
-      const coreGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, maxRadius * 0.56);
-      coreGlow.addColorStop(0, 'rgba(186, 230, 253, 0.13)');
-      coreGlow.addColorStop(0.18, 'rgba(203, 213, 225, 0.055)');
-      coreGlow.addColorStop(0.48, 'rgba(30, 41, 59, 0.03)');
-      coreGlow.addColorStop(1, 'rgba(4, 5, 7, 0)');
-      ctx.fillStyle = coreGlow;
+      // Soft warm-silver gravitational bloom at the vortex center (ZERO blue/cyan)
+      const bloom = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxR * 0.62);
+      bloom.addColorStop(0, 'rgba(242, 241, 237, 0.11)');
+      bloom.addColorStop(0.22, 'rgba(214, 211, 203, 0.05)');
+      bloom.addColorStop(0.55, 'rgba(120, 118, 112, 0.02)');
+      bloom.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      ctx.fillStyle = bloom;
       ctx.fillRect(0, 0, width, height);
 
-      // Fine logarithmic spiral filaments
-      const ARM_COUNT = 10;
-      for (let arm = 0; arm < ARM_COUNT; arm++) {
-        const baseAngle = (arm / ARM_COUNT) * Math.PI * 2 + time * 0.38;
+      // Continuous sweeping logarithmic vortex ribbons (pure smoke-silver)
+      const RIBBONS = 6;
+      for (let arm = 0; arm < RIBBONS; arm++) {
+        const base = (arm / RIBBONS) * Math.PI * 2 + time * 0.35;
         ctx.beginPath();
-        const steps = 48;
+        const steps = 56;
         for (let s = 0; s <= steps; s++) {
           const t = s / steps;
-          const r = Math.pow(t, 1.92) * maxRadius;
-          const twist = baseAngle + t * 3.45 + Math.sin(t * 3.5 - time * 1.1) * 0.06;
-          const x = cx + Math.cos(twist) * r;
-          const y = cy + Math.sin(twist) * r * 0.78;
+          const r = Math.pow(t, 1.8) * maxR;
+          const theta = base + t * 3.85 + Math.sin(t * 2.5 - time) * 0.07;
+          const x = cx + Math.cos(theta) * r;
+          const y = cy + Math.sin(theta) * r * 0.74;
           if (s === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.strokeStyle =
           arm % 2 === 0
-            ? 'rgba(226, 232, 240, 0.075)'
-            : 'rgba(186, 230, 253, 0.06)';
-        ctx.lineWidth = arm % 2 === 0 ? 0.9 : 0.65;
+            ? 'rgba(242, 241, 237, 0.065)'
+            : 'rgba(180, 178, 172, 0.04)';
+        ctx.lineWidth = arm % 2 === 0 ? 1.15 : 0.7;
         ctx.stroke();
       }
 
-      // Receding elliptical orbital rings
-      for (let i = 0; i < rings.length; i++) {
-        const ring = rings[i];
+      // Tapering curved accretion trails pulling inward
+      for (let i = 0; i < streams.length; i++) {
+        const s = streams[i];
         if (!reducedMotion) {
-          ring.z -= 0.0012;
-          if (ring.z <= 0.01) ring.z += 1;
-          ring.rotation += 0.0012;
+          // Kepler-like faster angular velocity closer to the singularity
+          const speedBoost = 1.65 - s.radiusNorm * 0.95;
+          s.angle += s.angularSpeed * speedBoost;
+          s.radiusNorm -= s.inwardSpeed * (0.7 + (1 - s.radiusNorm) * 0.6);
+          if (s.radiusNorm < 0.05) {
+            s.radiusNorm = 0.98;
+            s.angle = Math.random() * Math.PI * 2;
+          }
         }
-        const depth = Math.pow(ring.z, 2.15);
-        const rx = depth * maxRadius * 0.9;
-        const ry = rx * 0.72;
-        const alpha = Math.sin(ring.z * Math.PI) * 0.16;
 
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(ring.rotation * 0.2);
+        const rOuter = Math.pow(s.radiusNorm, 1.55) * maxR;
+        const fade = Math.sin(s.radiusNorm * Math.PI);
+        const segs = 12;
+
         ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-        ctx.strokeStyle =
-          i % 3 === 0
-            ? `rgba(186, 230, 253, ${alpha * 0.85})`
-            : `rgba(226, 232, 240, ${alpha * 0.65})`;
-        ctx.lineWidth = 0.75;
-        ctx.setLineDash(i % 2 === 0 ? [8, 22] : []);
+        for (let k = 0; k <= segs; k++) {
+          const f = k / segs;
+          const r = rOuter * (1 - f * 0.08);
+          const a = s.angle - f * s.arcLen;
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r * s.eccentricity;
+          if (k === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.strokeStyle = `rgba(236, 234, 228, ${s.alpha * fade})`;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = 'round';
         ctx.stroke();
-        ctx.restore();
       }
 
-      // Orbital silver/ice motes pulled smoothly inward
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // Fine drifting silver dust motes
+      for (let i = 0; i < dust.length; i++) {
+        const p = dust[i];
         if (!reducedMotion) {
-          p.z -= p.speed;
-          p.angle += p.spin * (1.35 - p.z * 0.65);
-          if (p.z <= 0.02) {
-            p.z = 1;
+          p.r -= p.speed * 0.45;
+          p.angle += p.speed * (2.2 - p.r);
+          if (p.r < 0.04) {
+            p.r = 1;
             p.angle = Math.random() * Math.PI * 2;
           }
         }
-        const r = Math.pow(p.z, 1.95) * maxRadius;
-        const px = cx + Math.cos(p.angle) * r;
-        const py = cy + Math.sin(p.angle) * r * 0.78;
-        const fade = Math.sin(p.z * Math.PI);
-        const radius = p.size * (0.35 + p.z * 0.85);
+        const r = Math.pow(p.r, 1.65) * maxR;
+        const x = cx + Math.cos(p.angle) * r;
+        const y = cy + Math.sin(p.angle) * r * 0.74;
+        const fade = Math.sin(p.r * Math.PI);
 
         ctx.beginPath();
-        ctx.arc(px, py, radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.ice
-          ? `rgba(186, 230, 253, ${fade * 0.5})`
-          : `rgba(241, 245, 249, ${fade * 0.38})`;
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(242, 241, 237, ${p.alpha * fade})`;
         ctx.fill();
       }
 
-      // Left-side readability gradient so editorial copy stays razor-sharp
-      const readMask = ctx.createLinearGradient(0, 0, width * 0.65, 0);
-      readMask.addColorStop(0, 'rgba(4, 5, 7, 0.86)');
-      readMask.addColorStop(0.55, 'rgba(4, 5, 7, 0.38)');
-      readMask.addColorStop(1, 'rgba(4, 5, 7, 0)');
-      ctx.fillStyle = readMask;
-      ctx.fillRect(0, 0, width, height);
+      // Dark event-horizon center behind hologram for depth contrast
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, 74);
+      core.addColorStop(0, 'rgba(8, 8, 10, 0.76)');
+      core.addColorStop(0.6, 'rgba(8, 8, 10, 0.22)');
+      core.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+      ctx.fill();
 
-      // Subtle outer vignette
-      const vignette = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.5,
-        Math.min(width, height) * 0.3,
-        width * 0.5,
-        height * 0.5,
-        Math.max(width, height) * 0.86
-      );
-      vignette.addColorStop(0, 'rgba(4, 5, 7, 0)');
-      vignette.addColorStop(1, 'rgba(4, 5, 7, 0.78)');
-      ctx.fillStyle = vignette;
+      // Left-side editorial contrast scrim
+      const scrim = ctx.createLinearGradient(0, 0, width * 0.62, 0);
+      scrim.addColorStop(0, 'rgba(8, 8, 10, 0.92)');
+      scrim.addColorStop(0.55, 'rgba(8, 8, 10, 0.44)');
+      scrim.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      ctx.fillStyle = scrim;
       ctx.fillRect(0, 0, width, height);
 
       if (!reducedMotion) {

@@ -5,12 +5,14 @@ const CARD_RANKS = ['01', '02', '03', '04'];
 
 export function ArchitectDossier({ personal, codeShowcase }) {
   return (
-    <section id="dossier" className="section">
+    <section id="dossier" className="section section-tinted">
       <div className="container">
         <div className="section-intro">
           <div className="section-label">02 / About &amp; Stack</div>
           <div>
-            <h2 className="section-heading">How I build and secure software.</h2>
+            <h2 className="section-heading">
+              How I build and <span className="serif-accent">secure</span> software.
+            </h2>
             <p className="section-lead">
               Python, Node.js, React, and application security, backed by clean architecture and automated tests.
             </p>
@@ -45,14 +47,21 @@ export function ArchitectDossier({ personal, codeShowcase }) {
 export function QuardsVenture({ quards }) {
   function handlePointerMove(e) {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = `${((e.clientX - rect.left) / rect.width) * 100}%`;
-    const y = `${((e.clientY - rect.top) / rect.height) * 100}%`;
-    e.currentTarget.style.setProperty('--mx', x);
-    e.currentTarget.style.setProperty('--my', y);
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    e.currentTarget.style.setProperty('--mx', `${px * 100}%`);
+    e.currentTarget.style.setProperty('--my', `${py * 100}%`);
+    e.currentTarget.style.setProperty('--rx', `${(0.5 - py) * 7}deg`);
+    e.currentTarget.style.setProperty('--ry', `${(px - 0.5) * 7}deg`);
+  }
+
+  function handlePointerLeave(e) {
+    e.currentTarget.style.setProperty('--rx', '0deg');
+    e.currentTarget.style.setProperty('--ry', '0deg');
   }
 
   return (
-    <section id="quards" className="section section-scrim">
+    <section id="quards" className="section section-tinted">
       <div className="container">
         <div className="quards-header-bar">
           <div>
@@ -83,6 +92,7 @@ export function QuardsVenture({ quards }) {
               key={card.id}
               className="foil-card"
               onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
             >
               <div className="foil-top">
                 <div className="foil-pip">

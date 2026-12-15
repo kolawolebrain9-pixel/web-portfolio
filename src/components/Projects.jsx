@@ -32,12 +32,14 @@ export default function Projects({ filters, projects }) {
   }
 
   return (
-    <section id="projects" className="section section-scrim">
+    <section id="projects" className="section section-solid">
       <div className="container">
         <div className="section-intro">
           <div className="section-label">01 / Projects</div>
           <div>
-            <h2 className="section-heading">Selected work &amp; security tools.</h2>
+            <h2 className="section-heading">
+              Selected work &amp; <span className="serif-accent">security tools.</span>
+            </h2>
             <p className="section-lead">
               A live phishing-defense product plus four open-source Python security tools backed by automated tests.
             </p>
@@ -77,7 +79,7 @@ export default function Projects({ filters, projects }) {
 
             <div>
               <div className="flagship-meta">
-                <span className="flagship-badge">Flagship · {flagship.year}</span>
+                <span>Flagship · {flagship.year}</span>
                 <span>·</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                   <IconLock size={12} />
