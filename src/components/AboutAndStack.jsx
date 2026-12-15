@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import CodeTerminal from './CodeTerminal';
 import { IconArrowRight, IconArrowUpRight, QuardsLogoMark, SuitIcon } from './Icons';
 
@@ -45,6 +46,30 @@ export function ArchitectDossier({ personal, codeShowcase }) {
 }
 
 export function QuardsVenture({ quards }) {
+  const [deckDealt, setDeckDealt] = useState(false);
+  const deckRef = useRef(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window) || !deckRef.current) {
+      setDeckDealt(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            window.setTimeout(() => setDeckDealt(true), 160);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(deckRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   function handlePointerMove(e) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
@@ -81,6 +106,14 @@ export function QuardsVenture({ quards }) {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}
+              onClick={() => setDeckDealt((prev) => !prev)}
+            >
+              {deckDealt ? 'Stack deck' : 'Deal cards'}
+            </button>
             <a
               href={quards.websiteUrl}
               target="_blank"
@@ -97,7 +130,10 @@ export function QuardsVenture({ quards }) {
           </div>
         </div>
 
-        <div className="deck-spread">
+        <div
+          ref={deckRef}
+          className={`deck-spread ${deckDealt ? 'is-dealt' : 'is-stacked'}`}
+        >
           {quards.suits.map((card, idx) => (
             <article
               key={card.id}

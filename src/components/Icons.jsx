@@ -256,11 +256,17 @@ export function SuitIcon({ suit, size = 22 }) {
 export function QuardsLogoMark({ size = 56 }) {
   return (
     <img
-      src="/brand/quards-mark.svg"
-      alt="QUARDS silver and obsidian four-suit brand mark"
+      src="/brand/quards-monolith.png"
+      alt="QUARDS brushed titanium four-quarter Q brand mark"
       width={size}
       height={size}
-      style={{ display: 'block', flexShrink: 0, borderRadius: Math.round(size * 0.18) }}
+      style={{
+        display: 'block',
+        flexShrink: 0,
+        objectFit: 'cover',
+        borderRadius: Math.round(size * 0.2),
+        border: '1px solid rgba(242, 241, 237, 0.16)',
+      }}
     />
   );
 }
