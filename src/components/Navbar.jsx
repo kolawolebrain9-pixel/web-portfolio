@@ -1,16 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { IconClose, IconMenu, PersonalMonogram } from './Icons';
 
 const NAV_ITEMS = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#dossier', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#quards', label: 'QUARDS' },
-  { href: '#contact', label: 'Contact' },
+  { id: 'projects', href: '#projects', label: 'Projects' },
+  { id: 'dossier', href: '#dossier', label: 'About' },
+  { id: 'experience', href: '#experience', label: 'Experience' },
+  { id: 'quards', href: '#quards', label: 'QUARDS' },
+  { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
 export default function Navbar({ personal }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState('');
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    function onScroll() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setProgress(Math.min(100, (scrollTop / maxScroll) * 100));
+
+      let current = '';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          current = item.id;
+        }
+      }
+      setActiveId(current);
+    }
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <header className="navbar">
@@ -24,7 +48,11 @@ export default function Navbar({ personal }) {
 
         <nav className="nav-links" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <a
+              key={item.href}
+              href={item.href}
+              className={`nav-link ${activeId === item.id ? 'active' : ''}`}
+            >
               {item.label}
             </a>
           ))}
@@ -46,6 +74,8 @@ export default function Navbar({ personal }) {
           </button>
         </div>
       </div>
+
+      <div className="scroll-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
 
       <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
         <div className="mobile-drawer-links">

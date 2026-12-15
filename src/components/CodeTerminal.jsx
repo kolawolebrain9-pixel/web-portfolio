@@ -1,9 +1,23 @@
 import { useState } from 'react';
-import { IconArrowUpRight } from './Icons';
+import { IconArrowUpRight, IconCheck, IconCopy } from './Icons';
 
 export default function CodeTerminal({ snippets }) {
   const [activeId, setActiveId] = useState(snippets[0].id);
+  const [copied, setCopied] = useState(false);
   const activeSnippet = snippets.find((s) => s.id === activeId) || snippets[0];
+
+  async function handleCopyCode() {
+    const plainText = activeSnippet.lines
+      .map((tokens) => tokens.map((tok) => tok.v).join(''))
+      .join('\n');
+    try {
+      await navigator.clipboard.writeText(plainText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  }
 
   return (
     <div className="code-pane" aria-label="Real code excerpts from GitHub repositories">
@@ -16,23 +30,38 @@ export default function CodeTerminal({ snippets }) {
               role="tab"
               aria-selected={snippet.id === activeSnippet.id}
               className={`code-tab ${snippet.id === activeSnippet.id ? 'active' : ''}`}
-              onClick={() => setActiveId(snippet.id)}
+              onClick={() => {
+                setActiveId(snippet.id);
+                setCopied(false);
+              }}
             >
               {snippet.filename}
             </button>
           ))}
         </div>
 
-        <a
-          href={activeSnippet.repoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-link"
-          style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}
-        >
-          Source
-          <IconArrowUpRight size={13} />
-        </a>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
+          <button
+            type="button"
+            onClick={handleCopyCode}
+            className="inline-link"
+            style={{ background: 'none', border: 'none', padding: 0, fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}
+          >
+            {copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+
+          <a
+            href={activeSnippet.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-link"
+            style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px' }}
+          >
+            Source
+            <IconArrowUpRight size={13} />
+          </a>
+        </div>
       </div>
 
       <div className="code-body" role="tabpanel">
