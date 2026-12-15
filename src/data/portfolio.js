@@ -481,7 +481,7 @@ export const PORTFOLIO = {
 
   experience: [
     {
-      period: '2025 — Present',
+      period: '2023 — Present',
       role: 'Founder & Full-Stack / Security Engineer',
       company: 'QUARDS',
       location: 'Lagos · Remote',
