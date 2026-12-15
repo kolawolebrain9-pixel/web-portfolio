@@ -250,63 +250,18 @@ export function SuitIcon({ suit, size = 22 }) {
 }
 
 /**
- * Unique QUARDS Master Crest — Brushed Silver & Obsidian Octagonal Sigil
- * Features precision-cut monochrome quadrants for all 4 suits around a central Q-diamond core.
+ * Unique QUARDS Master Brand Mark — Brushed Silver & Obsidian Q-Crest
+ * Replicates the exact 4 chiseled playing-card suits inside the architectural Q emblem.
  */
-export function QuardsLogoMark({ size = 40 }) {
+export function QuardsLogoMark({ size = 56 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="quardsFrame" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="45%" stopColor="#94a3b8" />
-          <stop offset="100%" stopColor="#334155" />
-        </linearGradient>
-        <linearGradient id="quardsBg" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#171920" />
-          <stop offset="100%" stopColor="#050608" />
-        </linearGradient>
-      </defs>
-
-      {/* Chamfered obsidian & silver octagonal shield */}
-      <path
-        d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14L14 2.5Z"
-        fill="url(#quardsBg)"
-        stroke="url(#quardsFrame)"
-        strokeWidth="1.6"
-      />
-
-      {/* Precision crosshair divider lines */}
-      <line x1="24" y1="6" x2="24" y2="42" stroke="#94a3b8" strokeOpacity="0.22" strokeWidth="0.9" />
-      <line x1="6" y1="24" x2="42" y2="24" stroke="#94a3b8" strokeOpacity="0.22" strokeWidth="0.9" />
-
-      {/* Top-Left: Chiseled Silver Spade */}
-      <path
-        d="M14.5 9L19.5 14.5L18 17.8L15.3 17.4L16.3 20.5H12.7L13.7 17.4L11 17.8L9.5 14.5L14.5 9Z"
-        fill="url(#quardsFrame)"
-      />
-      {/* Top-Right: Chiseled Silver Heart */}
-      <path
-        d="M33.5 20.2L28.5 14.6L29.8 11.2L32.2 10.4L33.5 12.2L34.8 10.4L37.2 11.2L38.5 14.6L33.5 20.2Z"
-        fill="url(#quardsFrame)"
-      />
-      {/* Bottom-Left: Chiseled Silver Diamond */}
-      <path
-        d="M14.5 27.5L19.2 33.5L14.5 39.5L9.8 33.5L14.5 27.5Z"
-        fill="url(#quardsFrame)"
-      />
-      <path d="M14.5 31L16.5 33.5L14.5 36L12.5 33.5L14.5 31Z" fill="#07080b" />
-
-      {/* Bottom-Right: Chiseled Silver Club */}
-      <path
-        d="M33.5 27.5L36 29.8L35 32.5H32L31 29.8L33.5 27.5ZM29.7 31.8L32.4 33.4L31.4 36.2L28.4 35.6L28 33L29.7 31.8ZM37.3 31.8L39 33L38.6 35.6L35.6 36.2L34.6 33.4L37.3 31.8ZM32.8 35.2H34.2L35.5 39.5H31.5L32.8 35.2Z"
-        fill="url(#quardsFrame)"
-      />
-
-      {/* Central obsidian & platinum diamond hub */}
-      <polygon points="24,18.2 29.8,24 24,29.8 18.2,24" fill="#050608" stroke="#f8fafc" strokeWidth="1.2" />
-      <polygon points="24,21.5 26.5,24 24,26.5 21.5,24" fill="#f8fafc" />
-    </svg>
+    <img
+      src="/brand/quards-mark.svg"
+      alt="QUARDS silver and obsidian four-suit brand mark"
+      width={size}
+      height={size}
+      style={{ display: 'block', flexShrink: 0, borderRadius: Math.round(size * 0.18) }}
+    />
   );
 }
 

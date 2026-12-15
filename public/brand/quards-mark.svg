@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bgPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17171c"/>
+      <stop offset="52%" stop-color="#0b0b0e"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="silverRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#dedcd5"/>
+      <stop offset="74%" stop-color="#9a9891"/>
+      <stop offset="100%" stop-color="#5a5955"/>
+    </linearGradient>
+    <linearGradient id="silverSuit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#d6d3cb"/>
+      <stop offset="100%" stop-color="#6b6964"/>
+    </linearGradient>
+    <linearGradient id="silverTail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f1ed"/>
+      <stop offset="52%" stop-color="#b8b6af"/>
+      <stop offset="100%" stop-color="#62605b"/>
+    </linearGradient>
+    <radialGradient id="subtleAura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f2f1ed" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian Medallion Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bgPlate)"/>
+  <rect width="512" height="512" rx="96" fill="url(#subtleAura)"/>
+  <rect x="14" y="14" width="484" height="484" rx="84" stroke="#f2f1ed" stroke-opacity="0.1" stroke-width="2"/>
+
+  <!-- Architectural Q Outer Ring -->
+  <path
+    d="M174 52 H338 L460 174 V338 L338 460 H174 L52 338 V174 Z"
+    fill="#09090c"
+    stroke="url(#silverRing)"
+    stroke-width="10"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M186 76 H326 L436 186 V326 L326 436 H186 L76 326 V186 Z"
+    fill="none"
+    stroke="#d6d3cb"
+    stroke-opacity="0.28"
+    stroke-width="2"
+  />
+
+  <!-- Subtle Cardinal Axes -->
+  <line x1="256" y1="84" x2="256" y2="428" stroke="#f2f1ed" stroke-opacity="0.09" stroke-width="1.5"/>
+  <line x1="84" y1="256" x2="428" y2="256" stroke="#f2f1ed" stroke-opacity="0.09" stroke-width="1.5"/>
+
+  <!-- NORTH: Chiseled Silver Spade -->
+  <g transform="translate(208, 92) scale(2)">
+    <path d="M24 3L41 21.5L36.5 32.5L26.2 31.2L29.5 43H18.5L21.8 31.2L11.5 32.5L7 21.5L24 3Z" fill="url(#silverSuit)"/>
+    <path d="M24 10.5L34.2 21.8L31.4 27.8L24 26.2L16.6 27.8L13.8 21.8L24 10.5Z" fill="#08080a" stroke="#e5e3dc" stroke-width="0.9" stroke-opacity="0.65"/>
+    <path d="M24 13.5L26.5 21.8L24 24.5L21.5 21.8L24 13.5Z" fill="#f2f1ed"/>
+  </g>
+
+  <!-- EAST: Chiseled Silver Heart -->
+  <g transform="translate(324, 208) scale(2)">
+    <path d="M24 43L6.5 23.5L10.5 11.5L19.5 8.5L24 14.5L28.5 8.5L37.5 11.5L41.5 23.5L24 43Z" fill="url(#silverSuit)"/>
+    <path d="M24 35.5L12.8 22.8L15.3 15.6L20.4 14.2L24 19L27.6 14.2L32.7 15.6L35.2 22.8L24 35.5Z" fill="#08080a" stroke="#e5e3dc" stroke-width="0.9" stroke-opacity="0.65"/>
+    <path d="M24 22.5L28.2 21L24 29.5L19.8 21L24 22.5Z" fill="#f2f1ed"/>
+  </g>
+
+  <!-- SOUTH: Chiseled Silver Club -->
+  <g transform="translate(208, 324) scale(2)">
+    <path d="M24 4L31.5 10.5L28.5 19.5H19.5L16.5 10.5L24 4Z" fill="url(#silverSuit)"/>
+    <path d="M12.5 17.5L21 22.5L18 32L8 30.5L6.5 22L12.5 17.5Z" fill="url(#silverSuit)"/>
+    <path d="M35.5 17.5L41.5 22L40 30.5L30 32L27 22.5L35.5 17.5Z" fill="url(#silverSuit)"/>
+    <path d="M21.8 29H26.2L30 43H18L21.8 29Z" fill="url(#silverSuit)"/>
+    <polygon points="24,18.5 28.8,24 24,29.5 19.2,24" fill="#08080a" stroke="#e5e3dc" stroke-width="1"/>
+    <polygon points="24,21.4 26.2,24 24,26.6 21.8,24" fill="#f2f1ed"/>
+  </g>
+
+  <!-- WEST: Chiseled Silver Diamond -->
+  <g transform="translate(92, 208) scale(2)">
+    <path d="M24 3L41 24L24 45L7 24L24 3Z" fill="url(#silverSuit)"/>
+    <path d="M24 3L41 24L24 24Z" fill="#ffffff" fill-opacity="0.28"/>
+    <path d="M24 45L7 24L24 24Z" fill="#050507" fill-opacity="0.28"/>
+    <path d="M24 12.5L33.2 24L24 35.5L14.8 24L24 12.5Z" fill="#08080a" stroke="#e5e3dc" stroke-width="0.95" stroke-opacity="0.72"/>
+    <path d="M24 18.2L28.6 24L24 29.8L19.4 24L24 18.2Z" fill="#f2f1ed"/>
+  </g>
+
+  <!-- Central Faceted Hub -->
+  <polygon points="256,214 298,256 256,298 214,256" fill="#08080a" stroke="url(#silverSuit)" stroke-width="4.5"/>
+  <polygon points="256,232 280,256 256,280 232,256" fill="url(#silverSuit)"/>
+  <polygon points="256,244 268,256 256,268 244,256" fill="#08080a"/>
+
+  <!-- Signature Metallic Silver Q-Blade Tail -->
+  <path
+    d="M342 362 L374 330 L458 414 L458 458 L414 458 L342 362 Z"
+    fill="url(#silverTail)"
+    stroke="#08080a"
+    stroke-width="6"
+    stroke-linejoin="miter"
+  />
+  <path d="M362 356 L444 438" stroke="#08080a" stroke-opacity="0.4" stroke-width="3"/>
+</svg>

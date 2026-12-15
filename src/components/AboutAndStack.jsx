@@ -69,7 +69,7 @@ export function QuardsVenture({ quards }) {
               04 / Venture · {quards.name}
             </div>
             <div className="quards-title-lockup">
-              <QuardsLogoMark size={48} />
+              <QuardsLogoMark size={64} />
               <div>
                 <h2 className="section-heading" style={{ margin: 0 }}>
                   {quards.name}
