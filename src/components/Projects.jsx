@@ -93,15 +93,15 @@ export default function Projects({ filters, projects }) {
               <div className="flagship-specs">
                 <div className="spec-row">
                   <span className="spec-key">Security</span>
-                  <span className="spec-val">AES-256-GCM · SHA-256 hashes · Read-only OAuth2</span>
+                  <span className="spec-val">AES-256-GCM · SPF/DKIM/DMARC · HttpOnly Sessions</span>
                 </div>
                 <div className="spec-row">
                   <span className="spec-key">Stack</span>
-                  <span className="spec-val">React 18 · Node.js · Express · Python FastAPI</span>
+                  <span className="spec-val">React 18 · Vite · Node.js · Express</span>
                 </div>
                 <div className="spec-row">
                   <span className="spec-key">Storage</span>
-                  <span className="spec-val">PostgreSQL &amp; SQLite (zero stored email bodies)</span>
+                  <span className="spec-val">PostgreSQL (TLS) &amp; Node SQLite · SHA-256 hashes</span>
                 </div>
               </div>
 
