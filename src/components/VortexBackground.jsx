@@ -70,12 +70,13 @@ export default function VortexBackground() {
     let time = 0;
 
     function drawFrame() {
+      const isLight = document.documentElement.dataset.theme === 'light';
       time += reducedMotion ? 0 : 0.0038;
       pointer.x += (pointer.tx - pointer.x) * 0.03;
       pointer.y += (pointer.ty - pointer.y) * 0.03;
 
-      // Rich warm carbon black base
-      ctx.fillStyle = '#08080a';
+      // Warm carbon black (dark) or warm alabaster paper (light)
+      ctx.fillStyle = isLight ? '#f5f4f0' : '#08080a';
       ctx.fillRect(0, 0, width, height);
 
       // Anchor vortex behind the hovering figure on desktop
@@ -83,16 +84,23 @@ export default function VortexBackground() {
       const cy = height * 0.48 - pointer.y * 14;
       const maxR = Math.hypot(width, height) * 0.72;
 
-      // Soft warm-silver gravitational bloom at the vortex center (ZERO blue/cyan)
+      // Soft gravitational bloom at the vortex center
       const bloom = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxR * 0.62);
-      bloom.addColorStop(0, 'rgba(242, 241, 237, 0.11)');
-      bloom.addColorStop(0.22, 'rgba(214, 211, 203, 0.05)');
-      bloom.addColorStop(0.55, 'rgba(120, 118, 112, 0.02)');
-      bloom.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      if (isLight) {
+        bloom.addColorStop(0, 'rgba(17, 17, 20, 0.08)');
+        bloom.addColorStop(0.25, 'rgba(17, 17, 20, 0.035)');
+        bloom.addColorStop(0.55, 'rgba(17, 17, 20, 0.012)');
+        bloom.addColorStop(1, 'rgba(245, 244, 240, 0)');
+      } else {
+        bloom.addColorStop(0, 'rgba(242, 241, 237, 0.11)');
+        bloom.addColorStop(0.22, 'rgba(214, 211, 203, 0.05)');
+        bloom.addColorStop(0.55, 'rgba(120, 118, 112, 0.02)');
+        bloom.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      }
       ctx.fillStyle = bloom;
       ctx.fillRect(0, 0, width, height);
 
-      // Continuous sweeping logarithmic vortex ribbons (pure smoke-silver)
+      // Continuous sweeping logarithmic vortex ribbons
       const RIBBONS = 6;
       for (let arm = 0; arm < RIBBONS; arm++) {
         const base = (arm / RIBBONS) * Math.PI * 2 + time * 0.35;
@@ -107,8 +115,11 @@ export default function VortexBackground() {
           if (s === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle =
-          arm % 2 === 0
+        ctx.strokeStyle = isLight
+          ? arm % 2 === 0
+            ? 'rgba(17, 17, 20, 0.075)'
+            : 'rgba(60, 59, 55, 0.045)'
+          : arm % 2 === 0
             ? 'rgba(242, 241, 237, 0.065)'
             : 'rgba(180, 178, 172, 0.04)';
         ctx.lineWidth = arm % 2 === 0 ? 1.15 : 0.7;
@@ -144,13 +155,15 @@ export default function VortexBackground() {
           else ctx.lineTo(x, y);
         }
 
-        ctx.strokeStyle = `rgba(236, 234, 228, ${s.alpha * fade})`;
+        ctx.strokeStyle = isLight
+          ? `rgba(24, 24, 28, ${s.alpha * fade * 0.72})`
+          : `rgba(236, 234, 228, ${s.alpha * fade})`;
         ctx.lineWidth = s.width;
         ctx.lineCap = 'round';
         ctx.stroke();
       }
 
-      // Fine drifting silver dust motes
+      // Fine drifting dust motes
       for (let i = 0; i < dust.length; i++) {
         const p = dust[i];
         if (!reducedMotion) {
@@ -168,15 +181,23 @@ export default function VortexBackground() {
 
         ctx.beginPath();
         ctx.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(242, 241, 237, ${p.alpha * fade})`;
+        ctx.fillStyle = isLight
+          ? `rgba(24, 24, 28, ${p.alpha * fade * 0.62})`
+          : `rgba(242, 241, 237, ${p.alpha * fade})`;
         ctx.fill();
       }
 
-      // Dark event-horizon center behind hologram for depth contrast
+      // Event-horizon center behind hologram for depth contrast
       const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, 74);
-      core.addColorStop(0, 'rgba(8, 8, 10, 0.76)');
-      core.addColorStop(0.6, 'rgba(8, 8, 10, 0.22)');
-      core.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      if (isLight) {
+        core.addColorStop(0, 'rgba(245, 244, 240, 0.55)');
+        core.addColorStop(0.6, 'rgba(245, 244, 240, 0.16)');
+        core.addColorStop(1, 'rgba(245, 244, 240, 0)');
+      } else {
+        core.addColorStop(0, 'rgba(8, 8, 10, 0.76)');
+        core.addColorStop(0.6, 'rgba(8, 8, 10, 0.22)');
+        core.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      }
       ctx.fillStyle = core;
       ctx.beginPath();
       ctx.arc(cx, cy, 74, 0, Math.PI * 2);
@@ -184,9 +205,15 @@ export default function VortexBackground() {
 
       // Left-side editorial contrast scrim
       const scrim = ctx.createLinearGradient(0, 0, width * 0.62, 0);
-      scrim.addColorStop(0, 'rgba(8, 8, 10, 0.92)');
-      scrim.addColorStop(0.55, 'rgba(8, 8, 10, 0.44)');
-      scrim.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      if (isLight) {
+        scrim.addColorStop(0, 'rgba(245, 244, 240, 0.94)');
+        scrim.addColorStop(0.55, 'rgba(245, 244, 240, 0.46)');
+        scrim.addColorStop(1, 'rgba(245, 244, 240, 0)');
+      } else {
+        scrim.addColorStop(0, 'rgba(8, 8, 10, 0.92)');
+        scrim.addColorStop(0.55, 'rgba(8, 8, 10, 0.44)');
+        scrim.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      }
       ctx.fillStyle = scrim;
       ctx.fillRect(0, 0, width, height);
 
@@ -197,7 +224,16 @@ export default function VortexBackground() {
 
     drawFrame();
 
+    const themeObserver = new MutationObserver(() => {
+      if (reducedMotion) drawFrame();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
     return () => {
+      themeObserver.disconnect();
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);

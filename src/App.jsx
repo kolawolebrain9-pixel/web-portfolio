@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArchitectDossier, QuardsVenture } from './components/AboutAndStack';
 import { ContactAndFooter, ExperienceSection } from './components/ExperienceAndContact';
 import Hero from './components/Hero';
@@ -7,7 +7,35 @@ import Projects from './components/Projects';
 import VortexBackground from './components/VortexBackground';
 import { PORTFOLIO } from './data/portfolio';
 
+function getInitialTheme() {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.theme) {
+    return document.documentElement.dataset.theme;
+  }
+  try {
+    const saved = localStorage.getItem('bk-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'dark';
+}
+
 export default function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('bk-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }
+
   useEffect(() => {
     const sections = document.querySelectorAll('main > section:not(#top) > .container');
     sections.forEach((el) => el.classList.add('reveal'));
@@ -38,7 +66,7 @@ export default function App() {
       <VortexBackground />
 
       <div className="app-shell">
-        <Navbar personal={PORTFOLIO.personal} />
+        <Navbar personal={PORTFOLIO.personal} theme={theme} onToggleTheme={toggleTheme} />
 
         <main>
           <Hero personal={PORTFOLIO.personal} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IconClose, IconMenu, PersonalMonogram } from './Icons';
+import { IconClose, IconMenu, IconMoon, IconSun, PersonalMonogram } from './Icons';
 
 const NAV_ITEMS = [
   { id: 'projects', href: '#projects', label: 'Projects' },
@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
-export default function Navbar({ personal }) {
+export default function Navbar({ personal, theme = 'dark', onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [progress, setProgress] = useState(0);
@@ -59,6 +59,16 @@ export default function Navbar({ personal }) {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="icon-btn theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <IconSun size={16} /> : <IconMoon size={16} />}
+          </button>
+
           <a href="#contact" className="btn btn-primary nav-cta-desktop" style={{ height: 34, padding: '0 14px' }}>
             Get in touch
           </a>
