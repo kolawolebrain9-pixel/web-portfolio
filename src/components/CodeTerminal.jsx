@@ -1,11 +1,24 @@
+/**
+ * @file CodeTerminal.jsx
+ * @description Tabbed, syntax-highlighted code viewer that displays real code
+ * excerpts from GitHub repositories with one-click clipboard copy and source links.
+ */
 import { useState } from 'react';
 import { IconArrowUpRight, IconCheck, IconCopy } from './Icons';
 
+/**
+ * Interactive tabbed code pane rendering pre-tokenized source lines.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.snippets - List of snippet objects with `id`, `filename`, `repoUrl`, `repoPath`, `caption`, and `lines`.
+ * @returns {JSX.Element}
+ */
 export default function CodeTerminal({ snippets }) {
   const [activeId, setActiveId] = useState(snippets[0].id);
   const [copied, setCopied] = useState(false);
   const activeSnippet = snippets.find((s) => s.id === activeId) || snippets[0];
 
+  /** Reconstructs plain-text source from token arrays and copies it to the clipboard. */
   async function handleCopyCode() {
     const plainText = activeSnippet.lines
       .map((tokens) => tokens.map((tok) => tok.v).join(''))

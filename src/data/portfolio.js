@@ -1,8 +1,13 @@
 /**
- * Portfolio Configuration — Brain Kolawole
+ * @file portfolio.js
+ * @description Centralized portfolio content and configuration for Brain Kolawole,
+ * including personal bio, QUARDS brand pillars, syntax-tokenized code excerpts,
+ * project metadata, and experience history.
  */
 
+/** @type {object} Master data object consumed across all portfolio sections. */
 export const PORTFOLIO = {
+  // Core personal profile, engineering principles, skills, and social links
   personal: {
     name: 'Brain Kolawole',
     monogram: 'BK',
@@ -69,6 +74,7 @@ export const PORTFOLIO = {
     },
   },
 
+  // QUARDS independent brand metadata and four playing-card discipline pillars
   quards: {
     name: 'QUARDS',
     tagline: 'Building scalable and secure systems.',
@@ -361,8 +367,10 @@ export const PORTFOLIO = {
     },
   ],
 
+  // Category filter labels shown above the open-source projects index
   projectFilters: ['All', 'Cybersecurity', 'Python', 'Node.js', 'React'],
 
+  // Flagship product (index 0) followed by open-source security repositories
   projects: [
     {
       id: 'vouch-email-guardian',
@@ -480,6 +488,7 @@ export const PORTFOLIO = {
     },
   ],
 
+  // Chronological work and academic experience entries
   experience: [
     {
       period: '2023 — Present',

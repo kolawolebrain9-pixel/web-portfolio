@@ -1,8 +1,23 @@
+/**
+ * @file AboutAndStack.jsx
+ * @description Portfolio sections covering personal background, technical stack,
+ * live code excerpts (`ArchitectDossier`), and the QUARDS four-suit brand deck
+ * (`QuardsVenture`) with pointer-driven 3D foil tilt effects.
+ */
 import CodeTerminal from './CodeTerminal';
 import { IconArrowRight, IconArrowUpRight, QuardsLogoMark, SuitIcon } from './Icons';
 
+// Sequential display indices paired with the four QUARDS playing-card suits
 const CARD_RANKS = ['01', '02', '03', '04'];
 
+/**
+ * Renders the About & Technical Stack section alongside the interactive code viewer.
+ *
+ * @param {object} props
+ * @param {object} props.personal - Personal bio paragraphs and grouped skill lists.
+ * @param {Array<object>} props.codeShowcase - Tokenized source code snippets to display.
+ * @returns {JSX.Element}
+ */
 export function ArchitectDossier({ personal, codeShowcase }) {
   return (
     <section id="dossier" className="section section-tinted">
@@ -44,7 +59,20 @@ export function ArchitectDossier({ personal, codeShowcase }) {
   );
 }
 
+/**
+ * Renders the QUARDS venture section with four interactive playing-card discipline cards.
+ *
+ * @param {object} props
+ * @param {object} props.quards - QUARDS brand metadata, website URL, and suit definitions.
+ * @returns {JSX.Element}
+ */
 export function QuardsVenture({ quards }) {
+  /**
+   * Maps pointer coordinates within a card to CSS custom properties (`--mx`, `--my`,
+   * `--rx`, `--ry`) to drive specular highlight tracking and subtle 3D tilt.
+   *
+   * @param {React.PointerEvent<HTMLElement>} e
+   */
   function handlePointerMove(e) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
@@ -55,6 +83,7 @@ export function QuardsVenture({ quards }) {
     e.currentTarget.style.setProperty('--ry', `${(px - 0.5) * 7}deg`);
   }
 
+  /** Resets card 3D rotation angles when the pointer leaves the card bounds. */
   function handlePointerLeave(e) {
     e.currentTarget.style.setProperty('--rx', '0deg');
     e.currentTarget.style.setProperty('--ry', '0deg');

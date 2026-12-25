@@ -1,6 +1,15 @@
 /**
- * Monochrome Obsidian, Brushed Silver & Hologram-Ice Architectural SVG Previews
- * Zero rainbow colors — cohesive mature cyberpunk technical schematics.
+ * @file ProjectVisual.jsx
+ * @description Monochrome obsidian and brushed-silver architectural SVG preview
+ * schematics rendered in the project detail sheet when no raster screenshot is set.
+ */
+
+/**
+ * Renders a project-specific technical SVG diagram based on `type`.
+ *
+ * @param {object} props
+ * @param {'vouch' | 'security' | 'telemetry' | 'gateway' | 'vault' | 'workspace' | string} props.type - Preview schematic variant.
+ * @returns {JSX.Element}
  */
 export default function ProjectVisual({ type }) {
   switch (type) {

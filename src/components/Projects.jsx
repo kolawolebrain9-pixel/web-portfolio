@@ -1,12 +1,27 @@
+/**
+ * @file Projects.jsx
+ * @description Selected work showcase featuring the flagship Vouch product card,
+ * a filterable open-source security repository index, and an accessible native
+ * `<dialog>` slide-over detail sheet for inspecting project architecture.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { IconArrowUpRight, IconClose, IconGithub, IconLock } from './Icons';
 import ProjectVisual from './ProjectVisual';
 
+/**
+ * Renders the Projects section with category filters and a modal detail sheet.
+ *
+ * @param {object} props
+ * @param {string[]} props.filters - Available category filter labels.
+ * @param {Array<object>} props.projects - Ordered project list (first item is featured as flagship).
+ * @returns {JSX.Element}
+ */
 export default function Projects({ filters, projects }) {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const dialogRef = useRef(null);
 
+  // Separate the flagship product from the filterable open-source repository index
   const flagship = projects[0];
   const indexProjects = projects.slice(1);
   const visibleIndex =
@@ -14,6 +29,7 @@ export default function Projects({ filters, projects }) {
       ? indexProjects
       : indexProjects.filter((p) => p.categories.includes(activeFilter));
 
+  // Synchronize React `selectedProject` state with the native `<dialog>` top-layer API
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -25,6 +41,7 @@ export default function Projects({ filters, projects }) {
     }
   }, [selectedProject]);
 
+  /** Closes the detail sheet when clicking directly on the native dialog backdrop. */
   function handleDialogClick(e) {
     if (e.target === dialogRef.current) {
       setSelectedProject(null);

@@ -1,10 +1,17 @@
+/**
+ * @file VortexBackground.jsx
+ * @description Full-viewport HTML5 Canvas background rendering a monochrome
+ * gravitational accretion vortex with logarithmic spiral ribbons, orbital dust
+ * streams, subtle pointer parallax, theme reactivity, and reduced-motion support.
+ */
 import { useEffect, useRef } from 'react';
 
 /**
- * Monochrome Gravitational Vortex
- * -------------------------------
- * Sculptural carbon-and-silver accretion streams (zero sci-fi cyan or dashed circles).
- * Uses variable-opacity tapering orbital trails, subtle angular shear, and gentle cursor parallax.
+ * Animated canvas background component layered behind the portfolio shell.
+ * Respects `prefers-reduced-motion` by rendering a static frame and re-drawing
+ * only when the root `data-theme` attribute changes.
+ *
+ * @returns {JSX.Element}
  */
 export default function VortexBackground() {
   const canvasRef = useRef(null);
@@ -47,6 +54,7 @@ export default function VortexBackground() {
       alpha: 0.08 + Math.random() * 0.24,
     }));
 
+    /** Resizes the backing canvas buffer for HiDPI displays (capped at 2x DPR). */
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
@@ -58,6 +66,7 @@ export default function VortexBackground() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    /** Normalizes cursor position into `[-1, 1]` range for smooth parallax lerping. */
     function onMouseMove(e) {
       pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
       pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -69,6 +78,7 @@ export default function VortexBackground() {
 
     let time = 0;
 
+    /** Renders one animation frame of the vortex, trails, dust, and editorial scrim. */
     function drawFrame() {
       const isLight = document.documentElement.dataset.theme === 'light';
       time += reducedMotion ? 0 : 0.0038;
@@ -224,6 +234,7 @@ export default function VortexBackground() {
 
     drawFrame();
 
+    // Re-render static frame on theme toggle when continuous animation is disabled
     const themeObserver = new MutationObserver(() => {
       if (reducedMotion) drawFrame();
     });

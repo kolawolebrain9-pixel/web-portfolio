@@ -1,3 +1,9 @@
+/**
+ * @file App.jsx
+ * @description Root portfolio layout component. Manages persisted light/dark
+ * theme state, sets up scroll-triggered reveal animations for main sections,
+ * and composes all top-level portfolio sections.
+ */
 import { useEffect, useState } from 'react';
 import { ArchitectDossier, QuardsVenture } from './components/AboutAndStack';
 import { ContactAndFooter, ExperienceSection } from './components/ExperienceAndContact';
@@ -7,6 +13,12 @@ import Projects from './components/Projects';
 import VortexBackground from './components/VortexBackground';
 import { PORTFOLIO } from './data/portfolio';
 
+/**
+ * Resolves the initial theme preference from the pre-initialized DOM attribute
+ * (set by `public/theme-init.js`), falling back to localStorage and `'dark'`.
+ *
+ * @returns {'dark' | 'light'} Active initial theme identifier.
+ */
 function getInitialTheme() {
   if (typeof document !== 'undefined' && document.documentElement.dataset.theme) {
     return document.documentElement.dataset.theme;
@@ -20,9 +32,15 @@ function getInitialTheme() {
   return 'dark';
 }
 
+/**
+ * Root portfolio application shell.
+ *
+ * @returns {JSX.Element} Full single-page portfolio layout.
+ */
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
 
+  // Sync theme changes to the root `data-theme` attribute and persist to storage
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
@@ -32,14 +50,17 @@ export default function App() {
     }
   }, [theme]);
 
+  /** Toggles between dark and light color themes. */
   function toggleTheme() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }
 
+  // Observe non-hero sections and apply `.is-visible` once they enter the viewport
   useEffect(() => {
     const sections = document.querySelectorAll('main > section:not(#top) > .container');
     sections.forEach((el) => el.classList.add('reveal'));
 
+    // Immediately show all sections in environments without IntersectionObserver
     if (!('IntersectionObserver' in window)) {
       sections.forEach((el) => el.classList.add('is-visible'));
       return undefined;

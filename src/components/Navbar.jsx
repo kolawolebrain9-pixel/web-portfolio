@@ -1,6 +1,12 @@
+/**
+ * @file Navbar.jsx
+ * @description Sticky top navigation bar with active-section scroll spy,
+ * reading progress indicator, theme toggle, and responsive mobile drawer.
+ */
 import { useEffect, useState } from 'react';
 import { IconClose, IconMenu, IconMoon, IconSun, PersonalMonogram } from './Icons';
 
+// Ordered navigation anchors matching section IDs in `App.jsx`
 const NAV_ITEMS = [
   { id: 'projects', href: '#projects', label: 'Projects' },
   { id: 'dossier', href: '#dossier', label: 'About' },
@@ -9,11 +15,21 @@ const NAV_ITEMS = [
   { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
+/**
+ * Renders the top navigation header, scroll progress bar, and mobile drawer.
+ *
+ * @param {object} props
+ * @param {object} props.personal - Personal profile metadata (`name`, etc.).
+ * @param {'dark' | 'light'} [props.theme='dark'] - Current UI color theme.
+ * @param {() => void} props.onToggleTheme - Callback to switch between light and dark themes.
+ * @returns {JSX.Element}
+ */
 export default function Navbar({ personal, theme = 'dark', onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [progress, setProgress] = useState(0);
 
+  // Track vertical scroll percentage and highlight the section nearest the top
   useEffect(() => {
     function onScroll() {
       const doc = document.documentElement;

@@ -1,3 +1,10 @@
+/**
+ * @file Icons.jsx
+ * @description Reusable monochrome SVG UI icons, bespoke faceted QUARDS
+ * playing-card suit symbols (`SuitSpade`, `SuitHeart`, `SuitClub`, `SuitDiamond`),
+ * brand crest (`QuardsLogoMark`), and personal monogram (`PersonalMonogram`).
+ */
+
 /* ==========================================================================
    Monochrome Silver & Obsidian Icons + Bespoke QUARDS Faceted Suit Symbols
    ========================================================================== */
@@ -259,6 +266,14 @@ export function SuitDiamond({ size = 24 }) {
   );
 }
 
+/**
+ * Dispatches the appropriate faceted QUARDS suit icon by suit name.
+ *
+ * @param {object} props
+ * @param {'heart' | 'spade' | 'club' | 'diamond'} props.suit - Playing-card suit identifier.
+ * @param {number} [props.size=22] - Rendered width and height in pixels.
+ * @returns {JSX.Element}
+ */
 export function SuitIcon({ suit, size = 22 }) {
   switch (suit) {
     case 'heart':

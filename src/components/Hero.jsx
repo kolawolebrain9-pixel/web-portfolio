@@ -1,3 +1,8 @@
+/**
+ * @file Hero.jsx
+ * @description Above-the-fold hero section featuring availability status,
+ * headline, one-click email copy action, social links, and holographic portrait.
+ */
 import { useState } from 'react';
 import {
   IconArrowRight,
@@ -6,9 +11,20 @@ import {
   IconCopy,
 } from './Icons';
 
+/**
+ * Displays the portfolio hero banner and primary call-to-action controls.
+ *
+ * @param {object} props
+ * @param {object} props.personal - Personal profile data (availability, email, links, subheadline).
+ * @returns {JSX.Element}
+ */
 export default function Hero({ personal }) {
   const [copied, setCopied] = useState(false);
 
+  /**
+   * Copies the contact email to the clipboard and briefly displays confirmation;
+   * falls back to opening a `mailto:` link if clipboard access is unavailable.
+   */
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(personal.email);

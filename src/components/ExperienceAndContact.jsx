@@ -1,3 +1,9 @@
+/**
+ * @file ExperienceAndContact.jsx
+ * @description Renders the chronological work/education ledger (`ExperienceSection`)
+ * and the contact section with clipboard email copy, honeypot-protected AJAX form
+ * submission, mailto fallback, and site footer (`ContactAndFooter`).
+ */
 import { useState } from 'react';
 import {
   IconArrowUpRight,
@@ -8,6 +14,13 @@ import {
   PersonalMonogram,
 } from './Icons';
 
+/**
+ * Displays chronological work and academic experience entries.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.experience - Ordered experience records.
+ * @returns {JSX.Element}
+ */
 export function ExperienceSection({ experience }) {
   return (
     <section id="experience" className="section section-solid">
@@ -50,17 +63,28 @@ export function ExperienceSection({ experience }) {
   );
 }
 
+/**
+ * Renders the contact form, direct email/social links, and page footer.
+ *
+ * @param {object} props
+ * @param {object} props.personal - Personal email, name, and social profile URLs.
+ * @param {object} props.quards - QUARDS brand metadata referenced in copy and footer.
+ * @returns {JSX.Element}
+ */
 export function ContactAndFooter({ personal, quards }) {
   const [copied, setCopied] = useState(false);
+  // Controlled contact form fields (`website` serves as a hidden anti-spam honeypot)
   const [formState, setFormState] = useState({
     name: '',
     email: '',
     message: '',
     website: '',
   });
+  // Submission lifecycle: 'idle' | 'sending' | 'success' | 'error'
   const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
+  /** Copies the contact email to the clipboard, falling back to a `mailto:` navigation. */
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(personal.email);
@@ -71,6 +95,7 @@ export function ContactAndFooter({ personal, quards }) {
     }
   }
 
+  /** Builds a pre-filled `mailto:` URI used as a fallback if AJAX delivery fails. */
   function buildMailtoHref() {
     const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name.trim() || 'Visitor'}`);
     const body = encodeURIComponent(
@@ -79,10 +104,17 @@ export function ContactAndFooter({ personal, quards }) {
     return `mailto:${personal.email}?subject=${subject}&body=${body}`;
   }
 
+  /**
+   * Validates form inputs, silently short-circuits honeypot bot submissions,
+   * and posts the message to the configured endpoint (or FormSubmit fallback).
+   *
+   * @param {React.FormEvent<HTMLFormElement>} e
+   */
   async function handleSubmit(e) {
     e.preventDefault();
     setErrorMsg('');
 
+    // Silently report success if the hidden honeypot field was populated by a bot
     if (formState.website) {
       setStatus('success');
       return;
